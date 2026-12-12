@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Piggyback XR300L · app 3.3.2</title>
+<style>
+  :root{--bg:#0b0d10;--card:#151a20;--line:#262e38;--tx:#eef2f6;--mut:#8c99a8;--acc:#ffb020;--ok:#2fd27a;--bad:#ff4d4d;--info:#4db6ff}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.35 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding:max(12px,env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom));user-select:none}
+  h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:18px 2px 8px;font-weight:600}
+  .row{display:flex;gap:8px;align-items:center}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+  button{font:inherit;color:var(--tx);background:#202833;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600}
+  button:active{transform:scale(.97);background:#2a3442}
+  button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+  button.danger{border-color:var(--bad);color:var(--bad)}
+  button.sm{padding:8px 10px;font-size:14px}
+  .grow{flex:1}
+  #top{justify-content:space-between}
+  #state{padding:6px 12px;border-radius:999px;font-weight:800;font-size:14px;background:#2a3038;color:var(--mut)}
+  #state.ok{background:var(--ok);color:#06210f} #state.pass{background:var(--info);color:#04182a} #state.bad{background:var(--bad);color:#fff}
+  .big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .big .card{text-align:center;padding:10px 6px}
+  .big b{display:block;font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .big span{font-size:12px;color:var(--mut)}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .seg2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+  .tabs{display:flex;gap:4px;margin:14px 0 6px;overflow-x:auto}
+  .tabs button{flex:1;padding:10px 6px;font-size:14px;white-space:nowrap}
+  .tabs button.on{background:#2b3a4d;color:var(--tx);border-color:var(--info)}
+  section{display:none} section.on{display:block}
+  #live{text-align:center}
+  #live .lab{color:var(--mut);font-size:13px}
+  #cellName{font-size:22px;font-weight:800}
+  #cellVal{font-size:56px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--acc);line-height:1.05}
+  .pm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .pm button{font-size:34px;padding:18px 0;border-radius:16px}
+  canvas.chart{width:100%;height:170px;display:block;touch-action:none}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  td{padding:7px 4px;text-align:center;border-top:1px solid var(--line);font-size:15px}
+  tr.sel td{background:#2b2312;color:var(--acc)} tr.cur td:first-child{color:var(--ok);font-weight:800}
+  .kv{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:6px 0}
+  .step{display:flex;align-items:center;gap:6px}
+  .step button{width:46px;padding:10px 0}
+  .step output{min-width:64px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+  .mut{color:var(--mut);font-size:13px}
+  .log{font:12px ui-monospace,Menlo,monospace;color:var(--mut);white-space:pre-wrap;max-height:120px;overflow:auto}
+  #nobt{display:none;background:#3a1d1d;border-color:var(--bad)}
+  input[type=number],input[type=text]{font:inherit;background:#0f1318;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px;width:90px}
+  input[type=text]{width:100%}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .grid4 .card{text-align:center;padding:8px 4px}
+  .grid4 b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+  .grid4 span{font-size:11px;color:var(--mut)}
+  .steps li{margin:6px 0}
+  .wiz{font-size:18px;font-weight:700;text-align:center;padding:14px 6px}
+  .leds{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
+  .led{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 2px}
+  .led i{width:14px;height:14px;border-radius:50%;background:#3a4452;box-shadow:inset 0 0 0 2px #1b2129;display:block}
+  .led.ok i{background:var(--ok);box-shadow:0 0 8px var(--ok)} .led.bad i{background:var(--bad);box-shadow:0 0 8px var(--bad)} .led.wait i{background:var(--acc);box-shadow:0 0 6px var(--acc)}
+  .chk{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:9px 4px;border-top:1px solid var(--line)}
+  .chk:first-child{border-top:0}
+  .chk i{width:18px;height:18px;border-radius:50%;background:#3a4452;display:block}
+  .chk.ok i{background:var(--ok)} .chk.bad i{background:var(--bad)} .chk.wait i{background:var(--acc);animation:pisca 1s steps(1) infinite}
+  .chk b{display:block;font-size:15px} .chk small{display:block;color:var(--mut);font-size:12.5px}
+  .chk .v{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mut);text-align:right;min-width:70px}
+  #chkSum{font-size:17px;font-weight:800;text-align:center;padding:12px;border-radius:12px;background:#2a3038;margin-bottom:8px}
+  #chkSum.ok{background:var(--ok);color:#06210f} #chkSum.bad{background:var(--bad);color:#fff}
+  #tcSt{padding:6px 12px;border-radius:999px;font-weight:800;font-size:14px;background:#2a3038;color:var(--mut)}
+  #tcSt.mon{background:var(--info);color:#04182a} #tcSt.slip{background:var(--bad);color:#fff;animation:pisca .4s steps(1) infinite}
+  @keyframes pisca{50%{opacity:.35}}
+  .gears{display:grid;grid-template-columns:repeat(7,1fr);gap:4px} .gears button{padding:10px 0}
+  .tcl{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-variant-numeric:tabular-nums}
+  .tcl input{width:100%;padding:6px 2px;text-align:center;font-size:13px}
+  .tcl .h{font-size:11px;color:var(--mut)}
+  #tcDr{font-size:48px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--info);line-height:1.05;text-align:center}
+  #tcRpm{font-size:26px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+
+<div class="row" id="top">
+  <button id="btnConn" class="on">Conectar</button>
+  <span id="state">DESCONECTADO</span>
+</div>
+<div class="card" id="nobt" style="margin-top:10px">Este navegador não tem Bluetooth Web. No iPhone, abra esta página no app <b>Bluefy</b>; no Android, use o Chrome.</div>
+
+<div class="big">
+  <div class="card"><b id="vPct">--</b><span>combustível a mais %</span></div>
+  <div class="card"><b id="vTair">--</b><span>ar real °C</span></div>
+  <div class="card"><b id="vTseen">--</b><span>central vê °C</span></div>
+</div>
+<div class="big">
+  <div class="card"><b id="vIn">--</b><span>TP real %</span></div>
+  <div class="card"><b id="vOut">--</b><span>TP enviado %</span></div>
+  <div class="card"><b id="vLam">--</b><span>λ</span></div>
+</div>
+
+<div class="leds" id="leds">
+  <div class="led" id="led12"><i></i>12 V</div>
+  <div class="led" id="led5"><i></i>5 V central</div>
+  <div class="led" id="ledIat"><i></i>IAT</div>
+  <div class="led" id="ledTp"><i></i>TP</div>
+  <div class="led" id="ledK"><i></i>K-line</div>
+  <div class="led" id="ledInj"><i></i>bico</div>
+</div>
+
+<h2>Modo</h2>
+<div class="seg">
+  <button data-mode="0">OFF</button>
+  <button data-mode="1">PASSAGEM</button>
+  <button data-mode="2">ATIVO</button>
+</div>
+
+<div class="tabs">
+  <button data-tab="chk">Checagem</button>
+  <button data-tab="iat" class="on">Mistura</button>
+  <button data-tab="tp">Retomada</button>
+  <button data-tab="tc">Tração</button>
+  <button data-tab="scan">Scanner</button>
+  <button data-tab="dtc">Códigos</button>
+  <button data-tab="cal">Ajustes</button>
+</div>
+
+<!-- ======================= CHECAGEM (pré-partida) -->
+<section id="tab-chk">
+<div id="chkSum">conecte o módulo</div>
+<div class="card" id="chkList">
+  <div class="chk" id="c12"><i></i><div><b>Módulo alimentado (12 V)</b><small>telemetria chegando pelo Bluetooth</small></div><span class="v" id="c12v">--</span></div>
+  <div class="chk" id="c5"><i></i><div><b>5 V da central</b><small>fio laranja (TB1.1) e terra verde (TB1.2) · 4,75–5,25 V</small></div><span class="v" id="c5v">--</span></div>
+  <div class="chk" id="cIatS"><i></i><div><b>Sensor IAT ligado</b><small>fio W lado sensor (TB1.3) · resistência do NTC plausível</small></div><span class="v" id="cIatSv">--</span></div>
+  <div class="chk" id="cIatE"><i></i><div><b>Central recebe o IAT</b><small>fio W lado central (TB1.4) · central vê a mesma temperatura</small></div><span class="v" id="cIatEv">--</span></div>
+  <div class="chk" id="cTpS"><i></i><div><b>Sensor TP ligado</b><small>fio Bl lado sensor (TB1.5) · fechado ≈ 0 %. <u>Gire o acelerador até o fim e solte</u></small></div><span class="v" id="cTpSv">--</span></div>
+  <div class="chk" id="cTpE"><i></i><div><b>Central recebe o TP</b><small>fio Bl lado central (TB1.6) · desvio entre os lados &lt; 3 %</small></div><span class="v" id="cTpEv">--</span></div>
+  <div class="chk" id="cWdir"><i></i><div><b>Sentido do fio W</b><small>opcional: ponha em ATIVO com +1 % ou mais na faixa atual · "central vê" tem que ficar <u>abaixo</u> de "ar real"</small></div><span class="v" id="cWdirv">--</span></div>
+  <div class="chk" id="cBtn"><i></i><div><b>Botão do guidão</b><small><u>Dê um toque curto no botão</u> (o preset muda; depois volte ao seu)</small></div><span class="v" id="cBtnv">--</span></div>
+  <div class="chk" id="cK"><i></i><div><b>K-line / DLC</b><small>plugue do diagnóstico · a central responde ao scanner</small></div><button class="sm" id="cKbtn">Testar</button></div>
+  <div class="chk" id="cInj"><i></i><div><b>Pulso do bico</b><small>tap do injetor (GPIO14) · só com o motor ligado</small></div><span class="v" id="cInjv">--</span></div>
+</div>
+<div class="row" style="margin-top:8px"><button class="grow" id="chkReset">Repetir checagem</button></div>
+<div class="mut" style="margin:8px 2px">Faça com a chave ligada e o motor parado, módulo em PASSAGEM. Os seis primeiros têm que ficar verdes antes de dar partida; botão, K-line e bico são opcionais. Vermelho = veja o fio indicado no TB.</div>
+</section>
+
+<!-- ======================= MISTURA (escada do IAT) -->
+<section id="tab-iat" class="on">
+<div class="card" id="live">
+  <div class="lab" id="cellHint">segue o acelerador</div>
+  <div id="cellName">—</div>
+  <div id="cellVal">0.0</div>
+  <div class="lab">% de combustível a mais nesta faixa (pelo IAT)</div>
+  <div class="pm"><button id="minus">−</button><button id="plus">+</button></div>
+  <div class="row" style="margin-top:10px">
+    <button id="follow" class="on grow">Seguir acelerador</button>
+    <select id="stepSel" style="font:inherit;background:#202833;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px">
+      <option value="0.2">passo 0,2</option><option value="0.5" selected>passo 0,5</option><option value="1">passo 1,0</option>
+    </select>
+  </div>
+</div>
+<h2>Curva de mistura</h2>
+<div class="card"><canvas id="chartI" class="chart"></canvas><table id="tblI"></table>
+<div class="mut" style="margin-top:8px">Escada agora: <span id="vLad">--</span>. A central filtra a temperatura devagar: esta curva é o acerto de regime; a retomada fica na outra aba.</div></div>
+<h2>Acerto automático (wideband)</h2>
+<div class="card">
+  <div class="kv"><div>Aprender andando<div class="mut">corrige cada faixa de 15 % para cima até o λ alvo</div></div><button id="autoBtn" class="sm">desligado</button></div>
+  <table id="tblN"></table>
+  <div class="mut" style="margin-top:6px">A linha "aprendido" é somada ao preset ativo enquanto o automático está ligado. Grave para fixar no preset.</div>
+  <div class="row" style="margin-top:8px"><button id="lrnCommit" class="grow on">Gravar no preset</button><button id="lrnReset" class="danger">Zerar aprendizado</button></div>
+</div>
+<h2>Presets</h2>
+<div class="seg"><button data-pre="0">1</button><button data-pre="1">2</button><button data-pre="2">3</button></div>
+<div class="mut" style="margin:6px 2px">1 = original · 2 = escape livre + filtro · 3 = livre. <a href="#" id="defaults">Recarregar os padrões</a></div>
+<div class="row" style="margin-top:8px"><button id="save" class="on grow">Salvar na memória</button><button id="zero" class="danger">Zerar</button></div>
+</section>
+
+<!-- ======================= RETOMADA (canal TP) -->
+<section id="tab-tp">
+<div class="card">
+  <div class="kv"><div>Canal TP<div class="mut">só com U6, U7 e S9 montados</div></div><button id="tpen" class="sm">desligado</button></div>
+  <div class="kv"><div>Desvio na saída<div class="mut">alvo − o que a central recebe (perto de 0)</div></div><b id="vErr">--</b></div>
+</div>
+<h2>Curva de TP (pontos somados)</h2>
+<div class="card"><canvas id="chartT" class="chart"></canvas><table id="tblT"></table>
+<div class="row" style="margin-top:8px"><button id="tminus" class="grow">−</button><button id="tplus" class="grow">+</button></div></div>
+<h2>Reforço de retomada</h2>
+<div class="card">
+  <div class="kv"><div>Disparo<div class="mut">velocidade de abertura, %/s</div></div><div class="step"><button data-acc="0" data-d="-25">−</button><output id="aThr">--</output><button data-acc="0" data-d="25">+</button></div></div>
+  <div class="kv"><div>Reforço<div class="mut">pontos de TP no disparo</div></div><div class="step"><button data-acc="1" data-d="-0.5">−</button><output id="aGain">--</output><button data-acc="1" data-d="0.5">+</button></div></div>
+  <div class="kv"><div>Decaimento<div class="mut">ms até sumir</div></div><div class="step"><button data-acc="2" data-d="-25">−</button><output id="aTau">--</output><button data-acc="2" data-d="25">+</button></div></div>
+  <div class="mut" id="boostNow">reforço agora: 0</div>
+</div>
+</section>
+
+<!-- ======================= TRAÇÃO (fase 1: monitor) -->
+<section id="tab-tc">
+<div class="row" style="margin-bottom:8px;justify-content:space-between"><button id="tcBtn" class="grow">Ligar monitor</button><span id="tcSt">desligado</span></div>
+<div class="card">
+  <div id="tcRpm">-- rpm</div>
+  <div id="tcDr">--</div>
+  <div class="mut" style="text-align:center">aceleração do giro, rpm/s · pico <span id="tcPk">--</span> · fonte: <span id="tcSrc">sem sinal</span> · pulso <span id="tcPw">--</span> ms</div>
+</div>
+<h2>Marcha (por enquanto manual)</h2>
+<div class="gears"><button data-g="0">?</button><button data-g="1">1</button><button data-g="2">2</button><button data-g="3">3</button><button data-g="4">4</button><button data-g="5">5</button><button data-g="6">6</button></div>
+<div class="mut" style="margin:6px 2px">Até o painel informar a marcha, escolha aqui a que está usando nos testes; "?" usa o limite genérico.</div>
+<h2>Limites de patinada (rpm/s)</h2>
+<div class="card">
+  <div class="tcl"><div class="h">?</div><div class="h">1ª</div><div class="h">2ª</div><div class="h">3ª</div><div class="h">4ª</div><div class="h">5ª</div><div class="h">6ª</div></div>
+  <div class="tcl" id="tcLim"></div>
+  <div class="mut" style="margin-top:6px">maior rpm/s visto sem patinar:</div>
+  <div class="tcl" id="tcPeak"></div>
+  <div class="row" style="margin-top:8px"><button id="tcAuto" class="grow on">Calcular limites (1,5 × pico)</button><button id="tcPeakClr" class="sm">Zerar picos</button></div>
+  <div class="kv" style="margin-top:6px"><div>Só com acelerador acima de</div><div class="row"><input id="tcTp" type="number" step="5" placeholder="20">%<button id="tcTpSet" class="sm">Aplicar</button></div></div>
+  <div class="kv"><div>e rpm acima de</div><div class="row"><input id="tcRpmMin" type="number" step="100" placeholder="2000"><button id="tcRpmSet" class="sm">Aplicar</button></div></div>
+</div>
+<h2>Eventos de patinada <span class="mut" id="tcN"></span></h2>
+<div class="card">
+  <table id="tcTbl"></table>
+  <div class="row" style="margin-top:8px"><button id="tcLog" class="grow">Carregar eventos</button><button id="tcClr" class="danger">Apagar</button><button id="tcSave" class="on">Salvar</button></div>
+  <div class="mut" style="margin-top:8px">Fase 1: o módulo só detecta e grava; o corte de combustível entra na rev 3.3. Como calibrar: zere os picos, faça 2–3 arrancadas fortes no asfalto seco em cada marcha (sem patinar), toque em "Calcular limites" e salve.</div>
+</div>
+</section>
+
+<!-- ======================= SCANNER -->
+<section id="tab-scan">
+<div class="row" style="margin-bottom:8px"><button id="scanBtn" class="grow">Ligar scanner</button><span class="mut" id="scanSt">parado</span></div>
+<div class="grid4">
+  <div class="card"><b id="sRpm">--</b><span>rpm</span></div>
+  <div class="card"><b id="sTps">--</b><span>TPS %</span></div>
+  <div class="card"><b id="sEct">--</b><span>óleo/motor °C</span></div>
+  <div class="card"><b id="sIat">--</b><span>IAT °C</span></div>
+  <div class="card"><b id="sMap">--</b><span>MAP kPa</span></div>
+  <div class="card"><b id="sBat">--</b><span>bateria V</span></div>
+  <div class="card"><b id="sSpd">--</b><span>km/h</span></div>
+  <div class="card"><b id="sTpv">--</b><span>TPS V</span></div>
+</div>
+<div class="mut" style="margin:8px 2px">A decodificação da tabela 11 segue o padrão das Honda PGM-FI e precisa ser confirmada na sua moto. Os bytes crus ficam abaixo.</div>
+<div class="card"><div class="log" id="rawLog"></div></div>
+<h2>Enviar quadro cru</h2>
+<div class="card">
+  <input type="text" id="rawIn" placeholder="ex.: 72 05 71 11 (o checksum vai sozinho)">
+  <div class="row" style="margin-top:8px"><button id="rawSend" class="grow">Enviar</button><button id="tblSet" class="grow">Tabelas: <span id="tblTxt">11</span></button></div>
+</div>
+</section>
+
+<!-- ======================= CÓDIGOS (SCS) -->
+<section id="tab-dtc">
+<div class="card">
+  <div class="kv"><div>Jumper SCS (S10)<div class="mut">liga a cavidade C do DLC à A, como o jumper 070MZ</div></div><button id="scsBtn" class="sm">aberto</button></div>
+  <div class="mut">Abre sozinho depois de 2 minutos. Nunca feche com o motor funcionando sem motivo.</div>
+</div>
+<h2>Apagar códigos do ABS (manual 4-37)</h2>
+<div class="card">
+  <div class="wiz" id="wizTxt">Chave ligada, moto parada. Toque em Iniciar.</div>
+  <div class="row"><button id="wizNext" class="on grow">Iniciar</button><button id="wizStop" class="danger">Cancelar</button></div>
+</div>
+<h2>Sequência de jumper (injeção, quando o manual confirmar)</h2>
+<div class="card">
+  <input type="text" id="seqIn" placeholder="ms fechado, aberto, fechado... ex.: 2000 500 3000">
+  <div class="row" style="margin-top:8px"><button id="seqSend" class="grow">Executar sequência</button></div>
+</div>
+</section>
+
+<!-- ======================= AJUSTES -->
+<section id="tab-cal">
+<div class="card">
+  <div class="kv"><div>5 V da central<div class="mut">manual: 4,75–5,25 V</div></div><b id="vRef">--</b></div>
+  <div class="kv"><div>Multímetro entre O e G</div><div class="row"><input id="vrefIn" type="number" step="0.01" placeholder="5.00"><button id="calVref" class="sm">Calibrar</button></div></div>
+  <div class="kv"><div>Sensor IAT<div class="mut">R do NTC · pull-up da central</div></div><b id="vNtc">--</b></div>
+  <div class="kv"><div>Resistores da escada R1–R6<div class="mut">valores montados, em Ω</div></div><div class="row"><input id="ladIn" type="text" style="width:170px" placeholder="22 47 100 220 390 820"><button id="ladSet" class="sm">Aplicar</button></div></div>
+  <div class="kv"><div>Temperatura real do ar (termômetro)</div><div class="row"><input id="iatIn" type="number" step="0.5" placeholder="30"><button id="calIat" class="sm">Calibrar</button></div></div>
+</div>
+<h2>Acelerador</h2>
+<div class="card">
+  <div class="kv"><div>Faixa calibrada<div class="mut">razão TP/Vref fechado → aberto</div></div><b id="vCal">--</b></div>
+  <div class="row" style="margin:8px 0"><button id="calLo" class="grow">Capturar FECHADO</button><button id="calHi" class="grow">Capturar ABERTO</button></div>
+  <div class="mut">Ignição ligada, motor desligado. Depois toque em Salvar.</div>
+</div>
+<h2>Wideband</h2>
+<div class="card">
+  <div class="kv"><div>λ em 0 V / 5 V</div><div class="row"><input id="l0" type="number" step="0.01" value="0.50"><input id="l1" type="number" step="0.01" value="1.50"></div></div>
+  <button id="lamSet" style="width:100%">Aplicar faixa</button>
+</div>
+<div class="row" style="margin-top:12px"><button id="clr" class="grow danger">Limpar falha</button><button id="save2" class="grow on">Salvar na memória</button></div>
+<div class="mut" style="margin-top:8px">Firmware: <span id="fw">--</span></div>
+</section>
+
+<h2>Mensagens</h2>
+<div class="card"><div class="log" id="log"></div></div>
+
+<script>
+const SVC='6e400001-b5a3-f393-e0a9-e50e24dcca9e',RX='6e400002-b5a3-f393-e0a9-e50e24dcca9e',TX='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+const BP=[0,5,10,15,20,30,45,65,100];
+const S={conn:false,iat:Array(9).fill(0),tp:Array(9).fill(0),acc:[150,0,150],cal:[0.1,0.9],kv:2.5,r25:1915,ntcB:3450,rpu:2200,lam:[0.5,1.5],
+  mode:0,preset:0,tpen:0,fw:'',tpIn:0,tpOut:0,vref:0,lamV:-1,st:0,fault:0,cell:0,boost:0,err:0,tair:0,tseen:0,pct:0,code:0,rlad:0,rntc:0,
+  follow:true,sel:1,selT:1,scan:null,auto:0,lamT:Array(9).fill(0),lrn:Array(9).fill(0),lrnN:Array(9).fill(0),
+  tc:{mode:0,tp:20,rpmMin:2000,gear:0,lim:Array(7).fill(0),peak:Array(7).fill(0),rpm:0,drpm:0,pw:0,src:0,active:0,ev:0,pk:0,log:[]}};
+let dev=null,rxC=null,chain=Promise.resolve(),wake=null;
+const $=id=>document.getElementById(id);
+function log(m){const l=$('log');l.textContent=(new Date().toLocaleTimeString()+'  '+m+'\n'+l.textContent).slice(0,3000)}
+function rawlog(m){const l=$('rawLog');l.textContent=(m+'\n'+l.textContent).slice(0,3000)}
+if(!navigator.bluetooth){$('nobt').style.display='block'}
+function send(cmd){ if(!rxC){log('não conectado: '+cmd);return}
+  const data=new TextEncoder().encode(cmd+'\n');
+  chain=chain.then(()=>(rxC.writeValueWithoutResponse?rxC.writeValueWithoutResponse(data):rxC.writeValue(data))).catch(e=>log('erro: '+e.message)); }
+async function connect(){
+  try{
+    dev=await navigator.bluetooth.requestDevice({filters:[{services:[SVC]},{namePrefix:'PB-'}],optionalServices:[SVC]});
+    dev.addEventListener('gattserverdisconnected',onDisc);
+    const g=await dev.gatt.connect(); const svc=await g.getPrimaryService(SVC);
+    rxC=await svc.getCharacteristic(RX); const txC=await svc.getCharacteristic(TX);
+    await txC.startNotifications(); txC.addEventListener('characteristicvaluechanged',e=>onChunk(new TextDecoder().decode(e.target.value)));
+    S.conn=true; $('btnConn').textContent='Desconectar'; $('btnConn').classList.remove('on'); log('conectado a '+(dev.name||'módulo'));
+    rxBuf='';send('GET'); try{wake=await navigator.wakeLock.request('screen')}catch(_){}
+  }catch(e){log('falha ao conectar: '+e.message)}
+  render();
+}
+function onDisc(){S.conn=false;rxC=null;$('btnConn').textContent='Conectar';$('btnConn').classList.add('on');log('desconectado — o módulo continua com o mapa salvo');render()}
+$('btnConn').onclick=()=>{ if(S.conn&&dev){dev.gatt.disconnect()} else connect() };
+let rxBuf='';
+function onChunk(c){rxBuf+=c;let i;while((i=rxBuf.indexOf('\n'))>=0){const l=rxBuf.slice(0,i);rxBuf=rxBuf.slice(i+1);if(l.trim())onLine(l)}if(rxBuf.length>600)rxBuf=''}
+function onLine(s){
+  const p=s.trim().split(','); const t=p[0];
+  if(t==='T'){ CK.lastT=Date.now(); S.tpIn=+p[1];S.tpOut=+p[2];S.vref=+p[3];S.lamV=+p[4];S.mode=+p[5];S.st=+p[6];S.fault=+p[7];S.preset=+p[8];S.cell=+p[9];S.boost=+p[10];S.err=+p[11];
+    S.tair=+p[12];S.tseen=+p[13];S.pct=+p[14];S.code=+p[15];S.rlad=+p[16];S.rntc=+p[17];S.rpu=+p[18]; if(S.follow&&S.cell>0){S.sel=S.cell;S.selT=S.cell} }
+  else if(t==='I'){S.iat=p.slice(1).map(Number)}
+  else if(t==='P'){S.tp=p.slice(1).map(Number)}
+  else if(t==='A'){S.acc=p.slice(1).map(Number)}
+  else if(t==='K'){S.cal=[+p[1],+p[2]];S.kv=+p[3];S.r25=+p[4];S.ntcB=+p[5];S.rpu=+p[6]}
+  else if(t==='D'){$('ladIn').value=p.slice(1).map(v=>(+v).toFixed(0)).join(' ')}
+  else if(t==='L'){S.lam=p.slice(1).map(Number);$('l0').value=S.lam[0];$('l1').value=S.lam[1]}
+  else if(t==='M'){S.mode=+p[1];S.preset=+p[2];S.tpen=+p[3];S.fw=p[4]||''}
+  else if(t==='G'){S.lamT=p.slice(1).map(Number)}
+  else if(t==='N'){S.auto=+p[1];S.lrn=p.slice(2,11).map(Number);S.lrnN=p.slice(11,20).map(Number);renderAuto()}
+  else if(t==='S'){CK.lastS=Date.now();S.scan={rpm:+p[1],tpv:+p[2],tps:+p[3],ectv:+p[4],ect:+p[5],iatv:+p[6],iat:+p[7],mapv:+p[8],map:+p[9],bat:+p[10],spd:+p[11]}}
+  else if(t==='R'){rawlog(new Date().toLocaleTimeString().slice(3)+'  '+p.slice(1).join(' '))}
+  else if(t==='V'){CK.lastV=Date.now();const c=S.tc;c.rpm=+p[1];c.drpm=+p[2];c.pw=+p[3];c.src=+p[4];c.mode=+p[5];c.active=+p[6];c.ev=+p[7];c.gear=+p[8];c.pk=+p[9]}
+  else if(t==='Z'){const c=S.tc;c.mode=+p[1];c.tp=+p[2];c.rpmMin=+p[3];c.gear=+p[4];c.lim=p.slice(5,12).map(Number);c.peak=p.slice(12,19).map(Number);renderTcCfg()}
+  else if(t==='W'){const c=S.tc;if(+p[1]===1)c.log=[];c.log.push({i:+p[1],s:+p[2],dur:+p[3],rpm:+p[4],drpm:+p[5],tp:+p[6],g:+p[7]});renderTcLog()}
+  else if(t==='E'){log(p.slice(1).join(','))}
+  render();
+}
+// ---- abas
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='tab-'+b.dataset.tab));draw()});
+// ---- modo / presets
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>send('MODE '+b.dataset.mode));
+document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>send('PRESET '+b.dataset.pre));
+$('tpen').onclick=()=>send('TPEN '+(S.tpen?0:1));
+// ---- mistura
+function bumpI(d){const i=S.sel;if(i<1)return;const v=Math.max(0,Math.min(8,Math.round((S.iat[i]+d)*10)/10));S.iat[i]=v;render();send('SETI '+i+' '+v.toFixed(1))}
+$('plus').onclick=()=>bumpI(+$('stepSel').value); $('minus').onclick=()=>bumpI(-$('stepSel').value);
+$('follow').onclick=()=>{S.follow=!S.follow;render()};
+function bumpT(d){const i=S.selT;if(i<1)return;const v=Math.max(-8,Math.min(8,Math.round((S.tp[i]+d)*10)/10));S.tp[i]=v;render();send('SETT '+i+' '+v.toFixed(1))}
+$('tplus').onclick=()=>bumpT(+$('stepSel').value); $('tminus').onclick=()=>bumpT(-$('stepSel').value);
+document.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const k=+b.dataset.acc,d=+b.dataset.d;const a=S.acc.slice();a[k]=Math.round((a[k]+d)*10)/10;
+  a[0]=Math.max(25,Math.min(2000,a[0]));a[1]=Math.max(0,Math.min(10,a[1]));a[2]=Math.max(20,Math.min(2000,a[2]));S.acc=a;render();send('ACC '+a.join(' '))});
+$('save').onclick=$('save2').onclick=()=>send('SAVE');
+$('zero').onclick=()=>{if(confirm('Zerar as duas curvas e o reforço do preset ativo?'))send('ZERO')};
+$('autoBtn').onclick=()=>{const on=!S.auto;if(!on||confirm('Ligar o acerto automático? Ele só muda a mistura com a wideband ligada e o módulo em ATIVO, e nunca passa de +8 %.'))send('AUTO '+(on?1:0))};
+$('lrnCommit').onclick=()=>{if(confirm('Somar o aprendido ao preset ativo e salvar na memória?'))send('LEARN COMMIT')};
+$('lrnReset').onclick=()=>{if(confirm('Zerar o que foi aprendido?'))send('LEARN RESET')};
+$('defaults').onclick=e=>{e.preventDefault();if(confirm('Carregar o preset 1 (original), o 2 (escape livre) e os alvos de λ padrão? Depois toque em Salvar.'))send('DEFAULTS')};
+function renderAuto(){
+  const b=$('autoBtn');b.textContent=S.auto?'ligado':'desligado';b.classList.toggle('on',!!S.auto);
+  const row=(lab,arr,f)=>'<tr><td>'+lab+'</td>'+arr.map(f).join('')+'</tr>';
+  $('tblN').innerHTML='<tr><td></td>'+BP.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+    +row('λ alvo',S.lamT,v=>'<td>'+(v?v.toFixed(2):'–')+'</td>')
+    +row('aprendido %',S.lrn,(v,i)=>'<td class="'+(i===S.cell?'sel':'')+'">'+(i<3?'–':(v>0?'+':'')+v.toFixed(1))+'</td>')
+    +row('ajustes',S.lrnN,(v,i)=>'<td>'+(i<3?'–':v)+'</td>');
+}
+// ---- tração (monitor)
+$('tcBtn').onclick=()=>send('TC '+(S.tc.mode?0:1));
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>send('TCG '+b.dataset.g));
+$('tcAuto').onclick=()=>{if(confirm('Definir cada limite como 1,5 × o maior rpm/s visto sem patinar naquela marcha? Marchas sem pico ficam como estão.'))send('TCAUTO')};
+$('tcPeakClr').onclick=()=>send('TCPEAK');
+$('tcTpSet').onclick=()=>send('TCTP '+(+$('tcTp').value));
+$('tcRpmSet').onclick=()=>send('TCRPM '+(+$('tcRpmMin').value));
+$('tcLog').onclick=()=>send('TCLOG'); $('tcClr').onclick=()=>{if(confirm('Apagar os eventos gravados?'))send('TCCLR')}; $('tcSave').onclick=()=>send('SAVE');
+function renderTcCfg(){
+  const c=S.tc;
+  $('tcLim').innerHTML=c.lim.map((v,i)=>'<input type="number" step="100" value="'+v.toFixed(0)+'" data-l="'+i+'">').join('');
+  $('tcLim').querySelectorAll('input').forEach(inp=>inp.onchange=()=>send('TCL '+inp.dataset.l+' '+(+inp.value)));
+  $('tcPeak').innerHTML=c.peak.map(v=>'<div>'+(v>0?v.toFixed(0):'–')+'</div>').join('');
+  if(document.activeElement!==$('tcTp'))$('tcTp').value=c.tp; if(document.activeElement!==$('tcRpmMin'))$('tcRpmMin').value=c.rpmMin;
+}
+function renderTcLog(){
+  const L=S.tc.log; $('tcN').textContent=L.length?'('+L.length+')':'';
+  $('tcTbl').innerHTML='<tr class="mut"><td>#</td><td>t</td><td>ms</td><td>rpm</td><td>rpm/s</td><td>TP</td><td>M</td></tr>'+L.map(e=>'<tr><td>'+e.i+'</td><td>'+Math.floor(e.s/60)+':'+String(e.s%60).padStart(2,'0')+'</td><td>'+e.dur+'</td><td>'+e.rpm+'</td><td>'+e.drpm+'</td><td>'+e.tp+'%</td><td>'+(e.g||'?')+'</td></tr>').join('');
+}
+function renderTc(){
+  const c=S.tc,on=S.conn;
+  $('tcBtn').textContent=c.mode?'Desligar monitor':'Ligar monitor'; $('tcBtn').classList.toggle('on',!!c.mode);
+  const st=$('tcSt'); st.className='';
+  if(!on){st.textContent='desconectado'} else if(!c.mode){st.textContent='desligado'} else if(c.active){st.className='slip';st.textContent='PATINANDO'} else {st.className='mon';st.textContent='monitorando'}
+  $('tcRpm').textContent=on&&c.src?c.rpm.toFixed(0)+' rpm':'-- rpm'; $('tcDr').textContent=on&&c.src?(c.drpm>0?'+':'')+c.drpm.toFixed(0):'--';
+  $('tcPk').textContent=on?c.pk.toFixed(0):'--'; $('tcSrc').textContent=['sem sinal','pulso do bico','K-line (lento)'][c.src]||'?'; $('tcPw').textContent=on&&c.src===1?c.pw.toFixed(2):'--';
+  document.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',+b.dataset.g===c.gear));
+  if(c.ev&&!$('tcN').textContent)$('tcN').textContent='('+c.ev+' desde que ligou)';
+}
+// ---- ajustes
+$('calLo').onclick=()=>{if(confirm('Acelerador totalmente FECHADO, ignição ligada, motor desligado?'))send('CAL LO')};
+$('calHi').onclick=()=>{if(confirm('Acelerador totalmente ABERTO, ignição ligada, motor desligado?'))send('CAL HI')};
+$('calVref').onclick=()=>{const v=+$('vrefIn').value;if(v>4&&v<6)send('CAL VREF '+v.toFixed(3));else log('informe a tensão medida (ex.: 5.02)')};
+$('calIat').onclick=()=>{const v=+$('iatIn').value;if($('iatIn').value!=='')send('CAL IAT '+v.toFixed(1));else log('informe a temperatura do ar')};
+$('ladSet').onclick=()=>{const v=$('ladIn').value.trim().split(/\s+/);if(v.length===6&&v.every(x=>+x>=5&&+x<=2000))send('LAD '+v.join(' '));else log('informe os 6 valores da escada')};
+$('lamSet').onclick=()=>send('LAM '+(+$('l0').value).toFixed(2)+' '+(+$('l1').value).toFixed(2));
+$('clr').onclick=()=>send('CLR');
+// ---- scanner
+$('scanBtn').onclick=()=>send('SCAN '+((S.st&8)?0:1));
+$('rawSend').onclick=()=>{const v=$('rawIn').value.trim();if(v)send('RAW '+v)};
+$('tblSet').onclick=()=>{const v=prompt('Tabelas a varrer (hex, separadas por espaço)',$('tblTxt').textContent);if(v){$('tblTxt').textContent=v;send('TABLES '+v)}};
+// ---- SCS
+$('scsBtn').onclick=()=>{const on=!(S.st&4);if(!on||confirm('Fechar o jumper SCS agora? Faça isso só com a moto parada.'))send('SCS '+(on?1:0))};
+$('seqSend').onclick=()=>{const v=$('seqIn').value.trim();if(v&&confirm('Executar a sequência '+v+' ms com o jumper?'))send('SCSSEQ '+v)};
+// assistente do ABS (manual 4-37): o módulo fecha o jumper; a alavanca e a luz são com você
+const WIZ=[
+ 'Chave ligada, moto parada. Toque em Iniciar.',
+ 'Jumper fechado. Acione a alavanca do freio e segure. A luz do ABS deve acender por 2 s e apagar. Quando APAGAR, toque em Próximo.',
+ 'Solte a alavanca imediatamente. Quando a luz ACENDER, toque em Próximo.',
+ 'Acione a alavanca imediatamente. Quando a luz APAGAR, toque em Próximo.',
+ 'Solte a alavanca imediatamente. A luz do ABS piscou 2 vezes e ficou acesa?',
+];
+let wiz=0;
+function wizRender(){$('wizTxt').textContent=WIZ[wiz];$('wizNext').textContent=wiz===0?'Iniciar':(wiz===4?'Sim, piscou':'Próximo')}
+$('wizNext').onclick=()=>{
+  if(wiz===0){send('SCS 1');wiz=1}
+  else if(wiz<4){wiz++}
+  else{send('SCS 0');log('ABS: códigos apagados (luz piscou 2×)');wiz=0}
+  wizRender();
+};
+$('wizStop').onclick=()=>{send('SCS 0');if(wiz)log('ABS: cancelado. Se a luz não piscou, repita desde o início.');wiz=0;wizRender()};
+wizRender();
+// ---- tabelas e gráficos
+function buildTable(id,arr,selKey){
+  let h='<tr><td class="mut">abertura</td><td class="mut">valor</td></tr>';
+  for(let i=1;i<9;i++) h+=`<tr data-i="${i}"><td>${BP[i]}%</td><td>0.0</td></tr>`;
+  $(id).innerHTML=h; $(id).querySelectorAll('tr[data-i]').forEach(r=>r.onclick=()=>{S[selKey]=+r.dataset.i;S.follow=false;render()});
+}
+buildTable('tblI','iat','sel'); buildTable('tblT','tp','selT');
+function drawChart(cv,arr,sel,lo,hi){
+  const cx=cv.getContext('2d'),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight; if(!W)return;
+  if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr} cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+  const pad=24,x=t=>pad+(W-pad*2)*t/100,y=v=>H-14-(H-22)*(v-lo)/(hi-lo);
+  cx.strokeStyle='#262e38';cx.lineWidth=1;cx.font='11px system-ui';cx.fillStyle='#8c99a8';
+  const n=4;for(let k=0;k<=n;k++){const v=lo+(hi-lo)*k/n;cx.beginPath();cx.moveTo(pad,y(v));cx.lineTo(W-pad,y(v));cx.stroke();cx.fillText(v,2,y(v)+4)}
+  BP.forEach(b=>cx.fillText(b,x(b)-6,H-2));
+  if(S.conn){cx.strokeStyle='#2fd27a';cx.lineWidth=2;const xp=x(Math.max(0,Math.min(100,S.tpIn)));cx.beginPath();cx.moveTo(xp,8);cx.lineTo(xp,H-14);cx.stroke()}
+  cx.strokeStyle='#ffb020';cx.lineWidth=2.5;cx.beginPath();BP.forEach((b,i)=>{const px=x(b),py=y(arr[i]||0);i?cx.lineTo(px,py):cx.moveTo(px,py)});cx.stroke();
+  BP.forEach((b,i)=>{cx.fillStyle=i===sel?'#ffffff':'#ffb020';cx.beginPath();cx.arc(x(b),y(arr[i]||0),i===sel?7:4.5,0,7);cx.fill()});
+}
+function pick(cv,e,key){const r=cv.getBoundingClientRect(),pad=24,t=(e.clientX-r.left-pad)/(r.width-pad*2)*100;let best=1,d=1e9;for(let i=1;i<9;i++){const k=Math.abs(BP[i]-t);if(k<d){d=k;best=i}}S[key]=best;S.follow=false;render()}
+$('chartI').addEventListener('pointerdown',e=>pick($('chartI'),e,'sel')); $('chartT').addEventListener('pointerdown',e=>pick($('chartT'),e,'selT'));
+function draw(){drawChart($('chartI'),S.iat,S.sel,0,8);drawChart($('chartT'),S.tp,S.selT,-8,8)}
+function fillTable(id,arr,sel){for(let i=1;i<9;i++){const tr=$(id).querySelector(`tr[data-i="${i}"]`);const v=arr[i]||0;tr.children[1].textContent=(v>0?'+':'')+v.toFixed(1);tr.classList.toggle('sel',i===sel);tr.classList.toggle('cur',S.conn&&i===S.cell)}}
+// ---- render
+function render(){
+  const c=S.conn;
+  $('vPct').textContent=c?(S.pct>=0?'+':'')+S.pct.toFixed(1):'--'; $('vTair').textContent=c?S.tair.toFixed(1):'--'; $('vTseen').textContent=c?S.tseen.toFixed(1):'--';
+  $('vIn').textContent=c?S.tpIn.toFixed(1):'--'; $('vOut').textContent=c?S.tpOut.toFixed(1):'--'; $('vLam').textContent=c&&S.lamV>0?S.lamV.toFixed(2):'--';
+  $('vRef').textContent=c?S.vref.toFixed(2)+' V':'--'; $('vErr').textContent=c?S.err.toFixed(2)+' %':'--';
+  $('vCal').textContent=S.cal[0].toFixed(3)+' → '+S.cal[1].toFixed(3); $('vNtc').textContent=c?S.rntc.toFixed(0)+' Ω · '+S.rpu.toFixed(0)+' Ω':'--';
+  $('vLad').textContent=c?(S.st&1?'passo '+S.code+' = '+S.rlad.toFixed(0)+' Ω':'bypass (S7 fechado)'):'--';
+  $('fw').textContent=S.fw||'--'; $('tpen').textContent=S.tpen?'ligado':'desligado'; $('tpen').classList.toggle('on',!!S.tpen);
+  const st=$('state'); st.className='';
+  if(!c){st.textContent='DESCONECTADO'}
+  else if(S.fault){st.className='bad';st.textContent='FALHA '+(S.fault&1?'5V ':'')+(S.fault&2?'IAT ':'')+(S.fault&4?'TP ':'')+(S.fault&8?'SAÍDA TP':'')}
+  else if(S.mode===2){st.className='ok';st.textContent='ATIVO · P'+(S.preset+1)+(S.st&2?' · TP':'')}
+  else if(S.mode===1){st.className='pass';st.textContent='PASSAGEM'}
+  else {st.textContent='BYPASS'}
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',+b.dataset.mode===S.mode));
+  document.querySelectorAll('[data-pre]').forEach(b=>b.classList.toggle('on',+b.dataset.pre===S.preset));
+  $('follow').classList.toggle('on',S.follow); $('cellHint').textContent=S.follow?'segue o acelerador':'célula travada (toque em Seguir para liberar)';
+  $('cellName').textContent='Faixa '+BP[S.sel]+'%'; const v=S.iat[S.sel]||0; $('cellVal').textContent='+'+v.toFixed(1);
+  fillTable('tblI',S.iat,S.sel); fillTable('tblT',S.tp,S.selT);
+  $('aThr').textContent=S.acc[0];$('aGain').textContent=(+S.acc[1]).toFixed(1);$('aTau').textContent=S.acc[2];$('boostNow').textContent='reforço agora: '+S.boost.toFixed(1);
+  const sc=S.st&8; $('scanBtn').textContent=sc?'Desligar scanner':'Ligar scanner'; $('scanBtn').classList.toggle('on',!!sc); $('scanSt').textContent=sc?'lendo':'parado';
+  if(S.scan){const d=S.scan;$('sRpm').textContent=d.rpm;$('sTps').textContent=d.tps.toFixed(0);$('sEct').textContent=d.ect;$('sIat').textContent=d.iat;$('sMap').textContent=d.map;$('sBat').textContent=d.bat.toFixed(1);$('sSpd').textContent=d.spd;$('sTpv').textContent=d.tpv.toFixed(2)}
+  $('scsBtn').textContent=(S.st&4)?'FECHADO':'aberto'; $('scsBtn').classList.toggle('on',!!(S.st&4));
+  renderTc();
+  renderCheck();
+  draw();
+}
+
+/* ---- checagem pré-partida e LEDs virtuais ---- */
+const CK={lastT:0,lastS:0,lastV:0,tpMax:0,tpSeen:false,btnPreset:null,btnOk:false,kState:0,kT0:0,injOk:false};
+function ckSet(id,state,val){const e=$(id);if(!e)return;e.classList.remove('ok','bad','wait');if(state)e.classList.add(state);if(val!==undefined&&$(id+'v'))$(id+'v').textContent=val}
+function ledSet(id,state){const e=$(id);if(!e)return;e.classList.remove('ok','bad','wait');if(state)e.classList.add(state)}
+function ckBtnObserve(){ if(!S.conn)return; if(CK.btnPreset===null){CK.btnPreset=S.preset;return} if(S.preset!==CK.btnPreset)CK.btnOk=true }
+function renderCheck(){
+  const now=Date.now(), c=S.conn, alive=c&&(now-CK.lastT<2500);
+  // 12 V
+  ckSet('c12',alive?'ok':(c?'wait':'bad'),alive?'ok':'--'); ledSet('led12',alive?'ok':(c?'wait':''));
+  if(!alive){['c5','cIatS','cIatE','cTpS','cTpE','cWdir','cBtn','cK','cInj'].forEach(i=>ckSet(i,null,'--'));['led5','ledIat','ledTp','ledK','ledInj'].forEach(ledSet);$('chkSum').className='';$('chkSum').textContent=c?'aguardando telemetria…':'conecte o módulo';return}
+  // 5 V
+  const v5=S.vref, ok5=v5>=4.75&&v5<=5.25; ckSet('c5',ok5?'ok':'bad',v5.toFixed(2)+' V'); ledSet('led5',ok5?'ok':'bad');
+  // IAT sensor side
+  const okIs=S.rntc>=80&&S.rntc<=60000&&S.tair>-15&&S.tair<90; ckSet('cIatS',okIs?'ok':'bad',S.rntc>0?S.rntc.toFixed(0)+' Ω · '+S.tair.toFixed(0)+' °C':'--');
+  // IAT ECU side (only meaningful with ladder in bypass)
+  let okIe=null; if(okIs){ if(S.st&1){ckSet('cIatE','wait','escada ativa');} else {okIe=Math.abs(S.tseen-S.tair)<=2.5; ckSet('cIatE',okIe?'ok':'bad',S.tseen.toFixed(1)+' °C');} } else ckSet('cIatE',null,'--');
+  ledSet('ledIat',(okIs&&okIe!==false)?'ok':'bad');
+  // TP sensor side: closed ~0 %, and must have seen > 80 %
+  if(S.tpIn>CK.tpMax)CK.tpMax=S.tpIn; if(S.tpIn>80)CK.tpSeen=true;
+  const closedOk=S.tpIn>-3&&S.tpIn<8;
+  const okTs=closedOk&&CK.tpSeen; ckSet('cTpS',okTs?'ok':(closedOk?'wait':'bad'),S.tpIn.toFixed(0)+' % · máx '+CK.tpMax.toFixed(0)+' %');
+  // TP ECU side
+  const okTe=Math.abs(S.err)<3; ckSet('cTpE',okTe?'ok':'bad',S.err.toFixed(2)+' %');
+  ledSet('ledTp',(closedOk&&okTe)?'ok':'bad');
+  // sentido do W (só com escada ativa)
+  if(S.mode===2&&(S.st&1)&&S.rlad>5){ const d=S.tseen-S.tair; if(d<-0.8)ckSet('cWdir','ok',d.toFixed(1)+' °C'); else if(d>0.8)ckSet('cWdir','bad','TB1.3 ↔ TB1.4 trocados'); else ckSet('cWdir','wait','aumente o %'); }
+  else ckSet('cWdir',null,'ATIVO + %');
+  // botão
+  ckBtnObserve(); ckSet('cBtn',CK.btnOk?'ok':'wait',CK.btnOk?'ok':'aguardando');
+  // K-line
+  if(CK.kState===1){ if(CK.lastS>CK.kT0){CK.kState=2;send('SCAN 0')} else if(now-CK.kT0>6000){CK.kState=3;send('SCAN 0')} }
+  ckSet('cK',CK.kState===2?'ok':CK.kState===3?'bad':CK.kState===1?'wait':null); ledSet('ledK',CK.kState===2?'ok':CK.kState===3?'bad':(S.st&8)?'ok':'');
+  $('cKbtn').textContent=CK.kState===1?'testando…':CK.kState===2?'OK · testar de novo':CK.kState===3?'sem resposta · testar':'Testar';
+  // bico
+  const rpm=S.tc.rpm||0, vAlive=now-CK.lastV<3000; if(rpm>300&&vAlive)CK.injOk=true;
+  ckSet('cInj',CK.injOk?'ok':'wait',CK.injOk?rpm+' rpm':'motor parado'); ledSet('ledInj',CK.injOk?'ok':(S.tc.src?'wait':''));
+  // resumo
+  const must=[alive,ok5,okIs,okIe!==false,closedOk,okTe], allOk=must.every(Boolean)&&CK.tpSeen;
+  const s=$('chkSum'); s.className=allOk?'ok':(must.every(Boolean)?'':'bad');
+  s.textContent=allOk?'PRONTO PARA DAR PARTIDA':(must.every(Boolean)?'gire o acelerador até o fim para concluir':'VERIFIQUE OS ITENS EM VERMELHO');
+}
+$('cKbtn').onclick=()=>{CK.kState=1;CK.kT0=Date.now();send('SCAN 1');renderCheck()};
+$('chkReset').onclick=()=>{CK.tpMax=0;CK.tpSeen=false;CK.btnPreset=null;CK.btnOk=false;CK.kState=0;CK.injOk=false;renderCheck()};
+setInterval(renderCheck,700);
+window.addEventListener('resize',draw);
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&S.conn){try{wake=await navigator.wakeLock.request('screen')}catch(_){}}});
+render();
+</script>
+</body>
+</html>
