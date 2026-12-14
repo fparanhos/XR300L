@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Piggyback XR300L · app 3.3.2</title>
+<title>Piggyback XR300L · app 3.3.3</title>
 <style>
   :root{--bg:#0b0d10;--card:#151a20;--line:#262e38;--tx:#eef2f6;--mut:#8c99a8;--acc:#ffb020;--ok:#2fd27a;--bad:#ff4d4d;--info:#4db6ff}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -139,7 +139,7 @@
   <div class="chk" id="cK"><i></i><div><b>K-line / DLC</b><small>plugue do diagnóstico · a central responde ao scanner</small></div><button class="sm" id="cKbtn">Testar</button></div>
   <div class="chk" id="cInj"><i></i><div><b>Pulso do bico</b><small>tap do injetor (GPIO14) · só com o motor ligado</small></div><span class="v" id="cInjv">--</span></div>
 </div>
-<div class="row" style="margin-top:8px"><button class="grow" id="chkReset">Repetir checagem</button></div>
+<div class="row" style="margin-top:8px"><button class="grow" id="chkReset">Repetir checagem</button><button class="grow" id="chkCopy">Copiar relatório</button></div>
 <div class="mut" style="margin:8px 2px">Faça com a chave ligada e o motor parado, módulo em PASSAGEM. Os seis primeiros têm que ficar verdes antes de dar partida; botão, K-line e bico são opcionais. Vermelho = veja o fio indicado no TB.</div>
 </section>
 
@@ -525,6 +525,24 @@ function renderCheck(){
 $('cKbtn').onclick=()=>{CK.kState=1;CK.kT0=Date.now();send('SCAN 1');renderCheck()};
 $('chkReset').onclick=()=>{CK.tpMax=0;CK.tpSeen=false;CK.btnPreset=null;CK.btnOk=false;CK.kState=0;CK.injOk=false;renderCheck()};
 setInterval(renderCheck,700);
+function relatorio(){
+  const L=[]; const d=new Date();
+  L.push('RELATORIO PIGGYBACK '+d.toLocaleString('pt-BR')+' · app 3.3.3 · fw '+(S.fw||'?'));
+  L.push('conectado: '+S.conn+' · modo '+['OFF','PASSAGEM','ATIVO'][S.mode]+' · preset '+(S.preset+1)+' · falha '+S.fault+' · st '+S.st+' · tpen '+S.tpen);
+  L.push('ar real '+S.tair.toFixed(1)+' C · central ve '+S.tseen.toFixed(1)+' C · comb a mais '+S.pct.toFixed(2)+' % · rNtc '+S.rntc.toFixed(0)+' ohm · rPull '+S.rpu.toFixed(0)+' ohm');
+  L.push('escada: passo '+S.code+' = '+S.rlad.toFixed(0)+' ohm · celula '+S.cell);
+  L.push('TP real '+S.tpIn.toFixed(1)+' % · TP enviado '+S.tpOut.toFixed(1)+' % · desvio '+S.err.toFixed(2)+' % · reforco '+S.boost.toFixed(2));
+  L.push('5 V central '+S.vref.toFixed(2)+' V · lambda '+S.lamV.toFixed(2)+' · cal TP '+S.cal.map(v=>v.toFixed(3)).join('-'));
+  L.push('preset IAT: '+S.iat.map(v=>(+v).toFixed(1)).join(' ')+' · TP: '+S.tp.map(v=>(+v).toFixed(1)).join(' '));
+  L.push('TC: modo '+S.tc.mode+' rpm '+S.tc.rpm+' drpm '+S.tc.drpm+' marcha '+S.tc.gear+' lim '+S.tc.lim.join('/'));
+  L.push('CHECAGEM:');
+  document.querySelectorAll('#chkList .chk').forEach(e=>{const st=e.classList.contains('ok')?'OK':e.classList.contains('bad')?'FALHA':e.classList.contains('wait')?'aguardando':'--';const t=e.querySelector('b')?e.querySelector('b').textContent:'';const v=e.querySelector('.v')?e.querySelector('.v').textContent:'';L.push('  '+st+' · '+t+(v?' · '+v:''));});
+  L.push('MENSAGENS:'); try{const m=$('log')||$('msgs')||document.querySelector('pre'); if(m) L.push(m.textContent.trim().split('\n').slice(-8).join('\n'));}catch(e){}
+  return L.join('\n');
+}
+$('chkCopy').onclick=()=>{const t=relatorio();const b=$('chkCopy');const done=()=>{b.textContent='Copiado — cole no chat';setTimeout(()=>b.textContent='Copiar relatório',2500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>{prompt('Copie o texto:',t)}); else prompt('Copie o texto:',t)};
+
 window.addEventListener('resize',draw);
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&S.conn){try{wake=await navigator.wakeLock.request('screen')}catch(_){}}});
 render();
