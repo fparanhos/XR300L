@@ -1,0 +1,21 @@
+{
+  "appId": "com.fparanhos.pbxr300",
+  "appName": "PB-XR300",
+  "webDir": "www",
+  "backgroundColor": "#0B0E13",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0B0E13",
+    "scheme": "PB-XR300"
+  },
+  "plugins": {
+    "BluetoothLe": {
+      "displayStrings": {
+        "scanning": "Procurando o módulo…",
+        "cancel": "Cancelar",
+        "availableDevices": "Módulos encontrados",
+        "noDeviceFound": "Nenhum módulo PB-XR300 por perto. Ligue a moto (ou as fontes) e tente de novo."
+      }
+    }
+  }
+}

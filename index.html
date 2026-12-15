@@ -385,24 +385,53 @@ let dev=null,rxC=null,chain=Promise.resolve(),wake=null;
 const $=id=>document.getElementById(id);
 function log(m){const l=$('log');l.textContent=(new Date().toLocaleTimeString()+'  '+m+'\n'+l.textContent).slice(0,3000)}
 function rawlog(m){const l=$('rawLog');l.textContent=(m+'\n'+l.textContent).slice(0,3000)}
-if(!navigator.bluetooth){$('nobt').style.display='block'}
-function send(cmd){ if(!rxC){log('não conectado: '+cmd);return}
-  const data=new TextEncoder().encode(cmd+'\n');
-  chain=chain.then(()=>(rxC.writeValueWithoutResponse?rxC.writeValueWithoutResponse(data):rxC.writeValue(data))).catch(e=>log('erro: '+e.message)); }
-async function connect(){
-  try{
+// ---- Bluetooth: Web Bluetooth (Chrome/Bluefy) ou plugin nativo (app Capacitor no iPhone/Android)
+const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+if(!CAP&&!navigator.bluetooth){$('nobt').style.display='block'}
+const toHex=u8=>Array.from(u8,b=>b.toString(16).padStart(2,'0')).join(' ');
+const fromHex=h=>new Uint8Array((h||'').trim().split(/\s+/).filter(Boolean).map(x=>parseInt(x,16)));
+const BT=CAP?{
+  ble:null,id:null,
+  async connect(){
+    this.ble=window.Capacitor.registerPlugin('BluetoothLe');
+    await this.ble.initialize({androidNeverForLocation:true});
+    const d=await this.ble.requestDevice({services:[SVC],optionalServices:[SVC],namePrefix:'PB-'});
+    this.id=d.deviceId;
+    await this.ble.connect({deviceId:this.id});
+    this.ble.addListener('disconnected|'+this.id,()=>onDisc());
+    const h=ev=>onChunk(new TextDecoder().decode(fromHex(ev.value)));
+    this.ble.addListener('notification|'+this.id+'|'+SVC+'|'+TX,h);
+    this.ble.addListener('notification|'+this.id+'|'+SVC.toUpperCase()+'|'+TX.toUpperCase(),h);
+    await this.ble.startNotifications({deviceId:this.id,service:SVC,characteristic:TX});
+    return d.name||'PB-XR300';
+  },
+  write(data){return this.ble.writeWithoutResponse({deviceId:this.id,service:SVC,characteristic:RX,value:toHex(data)})},
+  disconnect(){if(this.ble&&this.id)this.ble.disconnect({deviceId:this.id})}
+}:{
+  async connect(){
     dev=await navigator.bluetooth.requestDevice({filters:[{services:[SVC]},{namePrefix:'PB-'}],optionalServices:[SVC]});
     dev.addEventListener('gattserverdisconnected',onDisc);
     const g=await dev.gatt.connect(); const svc=await g.getPrimaryService(SVC);
     rxC=await svc.getCharacteristic(RX); const txC=await svc.getCharacteristic(TX);
     await txC.startNotifications(); txC.addEventListener('characteristicvaluechanged',e=>onChunk(new TextDecoder().decode(e.target.value)));
-    S.conn=true; $('btnConn').textContent='Desconectar'; $('btnConn').classList.remove('on'); log('conectado a '+(dev.name||'módulo'));
+    return dev.name||'módulo';
+  },
+  write(data){return rxC.writeValueWithoutResponse?rxC.writeValueWithoutResponse(data):rxC.writeValue(data)},
+  disconnect(){if(dev&&dev.gatt.connected)dev.gatt.disconnect()}
+};
+function send(cmd){ if(!S.conn){log('não conectado: '+cmd);return}
+  const data=new TextEncoder().encode(cmd+'\n');
+  chain=chain.then(()=>BT.write(data)).catch(e=>log('erro: '+e.message)); }
+async function connect(){
+  try{
+    const name=await BT.connect();
+    S.conn=true; $('btnConn').textContent='Desconectar'; $('btnConn').classList.remove('on'); log('conectado a '+name);
     rxBuf='';send('GET'); try{wake=await navigator.wakeLock.request('screen')}catch(_){}
   }catch(e){log('falha ao conectar: '+e.message)}
   render();
 }
 function onDisc(){S.conn=false;rxC=null;$('btnConn').textContent='Conectar';$('btnConn').classList.add('on');log('desconectado — o módulo continua com o mapa salvo');render()}
-$('btnConn').onclick=()=>{ if(S.conn&&dev){dev.gatt.disconnect()} else connect() };
+$('btnConn').onclick=()=>{ if(S.conn){BT.disconnect()} else connect() };
 let rxBuf='';
 function onChunk(c){rxBuf+=c;let i;while((i=rxBuf.indexOf('\n'))>=0){const l=rxBuf.slice(0,i);rxBuf=rxBuf.slice(i+1);if(l.trim())onLine(l)}if(rxBuf.length>600)rxBuf=''}
 function onLine(s){

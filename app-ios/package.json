@@ -1,0 +1,20 @@
+{
+  "name": "pb-xr300",
+  "version": "3.5.0",
+  "private": true,
+  "description": "App nativo (Capacitor) do piggyback XR300L — mesma interface da versão web, Bluetooth nativo",
+  "scripts": {
+    "www": "bash sync-www.sh",
+    "ios:add": "npx cap add ios && bash setup-ios.sh",
+    "ios:sync": "bash sync-www.sh && npx cap sync ios",
+    "ios:open": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor-community/bluetooth-le": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
