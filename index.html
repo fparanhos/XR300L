@@ -426,7 +426,10 @@ function renderTc(){
 // ---- ajustes
 $('calLo').onclick=()=>{if(confirm('Acelerador totalmente FECHADO, ignição ligada, motor desligado?'))send('CAL LO')};
 $('calHi').onclick=()=>{if(confirm('Acelerador totalmente ABERTO, ignição ligada, motor desligado?'))send('CAL HI')};
-$('otaBtn').onclick=()=>{ if(!S.conn){log('conecte o módulo');return} if(confirm('Entrar no modo de atualização? O Bluetooth desliga e o módulo cria a rede Wi-Fi PB-XR300.')) send('OTA') };
+let otaArm=0;
+$('otaBtn').onclick=()=>{ if(!S.conn){log('conecte o módulo');return}
+  const b=$('otaBtn'); if(Date.now()-otaArm<6000){ otaArm=0; b.textContent='Atualizar firmware pelo Wi-Fi'; send('OTA'); log('modo de atualização pedido: procure a rede Wi-Fi PB-XR300'); return }
+  otaArm=Date.now(); b.textContent='Toque de novo para confirmar (o Bluetooth vai desligar)'; setTimeout(()=>{ if(otaArm){otaArm=0; b.textContent='Atualizar firmware pelo Wi-Fi'} },6000) };
 $('calVref').onclick=()=>{const v=+$('vrefIn').value;if(v>4&&v<6)send('CAL VREF '+v.toFixed(3));else log('informe a tensão medida (ex.: 5.02)')};
 $('calIat').onclick=()=>{const v=+$('iatIn').value;if($('iatIn').value!=='')send('CAL IAT '+v.toFixed(1));else log('informe a temperatura do ar')};
 $('ladSet').onclick=()=>{const v=$('ladIn').value.trim().split(/\s+/);if(v.length===6&&v.every(x=>+x>=5&&+x<=2000))send('LAD '+v.join(' '));else log('informe os 6 valores da escada')};
