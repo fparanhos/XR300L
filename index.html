@@ -289,6 +289,12 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--bad)}
   <div class="kv"><div>Resistores da escada R1–R6<div class="mut">valores montados, em Ω</div></div><div class="row"><input id="ladIn" type="text" style="width:170px" placeholder="22 47 100 220 390 820"><button id="ladSet" class="sm">Aplicar</button></div></div>
   <div class="kv"><div>Temperatura real do ar (termômetro)</div><div class="row"><input id="iatIn" type="number" step="0.5" placeholder="30"><button id="calIat" class="sm">Calibrar</button></div></div>
 </div>
+<h2>Firmware</h2>
+<div class="card">
+  <div class="kv"><div>Versão no módulo</div><b id="vFw">--</b></div>
+  <div class="row" style="margin:8px 0"><button id="otaBtn" class="grow">Atualizar firmware pelo Wi-Fi</button></div>
+  <div class="mut">Sem cabo USB (fw 3.4+). O módulo desliga o Bluetooth e cria a rede Wi-Fi <b>PB-XR300</b> (senha <b>xr300l</b>). Conecte o celular ou o Mac nessa rede, abra <b>http://192.168.4.1</b>, escolha o arquivo .bin e toque em Gravar. Ele reinicia sozinho em ~20 s; depois reconecte o Bluetooth aqui. Também dá para entrar nesse modo segurando o botão do guidão por 8 s.</div>
+</div>
 <h2>Acelerador</h2>
 <div class="card">
   <div class="kv"><div>Faixa calibrada<div class="mut">razão TP/Vref fechado → aberto</div></div><b id="vCal">--</b></div>
@@ -348,7 +354,7 @@ function onLine(s){
   else if(t==='K'){S.cal=[+p[1],+p[2]];S.kv=+p[3];S.r25=+p[4];S.ntcB=+p[5];S.rpu=+p[6]}
   else if(t==='D'){$('ladIn').value=p.slice(1).map(v=>(+v).toFixed(0)).join(' ')}
   else if(t==='L'){S.lam=p.slice(1).map(Number);$('l0').value=S.lam[0];$('l1').value=S.lam[1]}
-  else if(t==='M'){S.mode=+p[1];S.preset=+p[2];S.tpen=+p[3];S.fw=p[4]||''}
+  else if(t==='M'){S.mode=+p[1];S.preset=+p[2];S.tpen=+p[3];S.fw=p[4]||'';$('vFw').textContent=S.fw||'--'}
   else if(t==='G'){S.lamT=p.slice(1).map(Number)}
   else if(t==='N'){S.auto=+p[1];S.lrn=p.slice(2,11).map(Number);S.lrnN=p.slice(11,20).map(Number);renderAuto()}
   else if(t==='S'){CK.lastS=Date.now();S.scan={rpm:+p[1],tpv:+p[2],tps:+p[3],ectv:+p[4],ect:+p[5],iatv:+p[6],iat:+p[7],mapv:+p[8],map:+p[9],bat:+p[10],spd:+p[11]}}
@@ -420,6 +426,7 @@ function renderTc(){
 // ---- ajustes
 $('calLo').onclick=()=>{if(confirm('Acelerador totalmente FECHADO, ignição ligada, motor desligado?'))send('CAL LO')};
 $('calHi').onclick=()=>{if(confirm('Acelerador totalmente ABERTO, ignição ligada, motor desligado?'))send('CAL HI')};
+$('otaBtn').onclick=()=>{ if(!S.conn){log('conecte o módulo');return} if(confirm('Entrar no modo de atualização? O Bluetooth desliga e o módulo cria a rede Wi-Fi PB-XR300.')) send('OTA') };
 $('calVref').onclick=()=>{const v=+$('vrefIn').value;if(v>4&&v<6)send('CAL VREF '+v.toFixed(3));else log('informe a tensão medida (ex.: 5.02)')};
 $('calIat').onclick=()=>{const v=+$('iatIn').value;if($('iatIn').value!=='')send('CAL IAT '+v.toFixed(1));else log('informe a temperatura do ar')};
 $('ladSet').onclick=()=>{const v=$('ladIn').value.trim().split(/\s+/);if(v.length===6&&v.every(x=>+x>=5&&+x<=2000))send('LAD '+v.join(' '));else log('informe os 6 valores da escada')};
