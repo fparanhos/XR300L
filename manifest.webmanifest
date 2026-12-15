@@ -1,0 +1,17 @@
+{
+  "name": "Piggyback XR300L",
+  "short_name": "PB-XR300",
+  "description": "Painel do piggyback da Honda XR300L Tornado: mistura pelo IAT, retomada, tração, scanner K-line e checagem.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0E13",
+  "theme_color": "#0B0E13",
+  "lang": "pt-BR",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
