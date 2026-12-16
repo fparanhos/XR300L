@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Honda 300 · piggyback · app 3.5.1</title>
+<title>Honda 300 · piggyback · app 3.5.2</title>
 <script src="capacitor.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600&display=swap">
@@ -28,10 +28,11 @@ body::before{content:"";position:fixed;left:-40%;right:-40%;bottom:-8vh;height:9
  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='58.9'><path d='M17 0 L34 9.8 L34 29.4 L17 39.2 L0 29.4 L0 9.8 Z M17 39.2 L34 49 L34 68.7 M17 39.2 L0 49 L0 68.7' fill='none' stroke='%23A3303F' stroke-width='1.4'/></svg>");
  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,1) 0%,rgba(0,0,0,.55) 50%,transparent 100%);mask-image:linear-gradient(to top,rgba(0,0,0,1) 0%,rgba(0,0,0,.55) 50%,transparent 100%)}
 body::after{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 80% 70% at 50% 40%,#151B24 0%,#0B0E13 70%)}
-h2{font:600 13px/1 var(--cond);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin:20px 2px 8px}
+h2{display:flex;align-items:center;gap:10px;font:600 13px/1 var(--cond);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin:20px 2px 8px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#2A3441,transparent)}
 h4{font:600 15px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
 .row{display:flex;gap:8px;align-items:center}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:10px;padding:12px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:10px;padding:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 10px 24px -16px rgba(0,0,0,.8)}
 button{font:600 15px/1.1 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--tx);background:linear-gradient(#1D2733,#161E27);border:1px solid #46525F;border-radius:8px;padding:13px 14px;min-height:44px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 button:disabled{opacity:.35;cursor:default}
 button:active{transform:scale(.97);background:#223040}
@@ -46,6 +47,8 @@ button.tog{border-style:dashed;border-color:#5A6775;color:var(--mut)}
 button.tog.on{border-style:solid;background:rgba(53,214,196,.18);color:var(--acc);border-color:var(--acc);box-shadow:none}
 button.danger{border-color:rgba(229,57,53,.8);color:var(--red);background:#141B23 repeating-linear-gradient(135deg,rgba(229,57,53,.14) 0 2px,transparent 2px 8px)}
 button.sm{padding:8px 10px;font-size:13px;min-height:36px}
+button.busy{color:var(--mut);border-color:#46525F;background:#182029;box-shadow:none;animation:pulsa 1.1s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.55}}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .grow{flex:1 1 0;min-width:0}
 a{color:var(--acc)}a:hover{color:var(--acc2)}
@@ -54,6 +57,9 @@ a{color:var(--acc)}a:hover{color:var(--acc2)}
 #brand{font:600 20px/1 var(--cond);letter-spacing:.1em;color:var(--mut);text-transform:uppercase;white-space:nowrap;min-width:0;overflow:hidden}
 #top>.row{flex-shrink:0}
 #brand small{display:block;font-size:9.5px;line-height:1.3;letter-spacing:.1em;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pulse{width:8px;height:8px;border-radius:50%;background:#2C3540;flex:none;transition:background .3s}
+#pulse.live{background:var(--ok);box-shadow:0 0 0 0 rgba(76,191,106,.6);animation:ping 1.6s ease-out infinite}
+@keyframes ping{70%{box-shadow:0 0 0 7px rgba(76,191,106,0)}100%{box-shadow:0 0 0 0 rgba(76,191,106,0)}}
 #state{font:700 12px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;padding:9px 10px;border-radius:6px;background:#182029;color:var(--mut);border:1px solid #2A3441;white-space:nowrap}
 #state.ok{background:var(--ok);color:#06200E;border-color:var(--ok);box-shadow:none}
 #state.pass{background:var(--amber);color:#2A1A00;border-color:var(--amber)}
@@ -80,9 +86,10 @@ a{color:var(--acc)}a:hover{color:var(--acc2)}
 .g .arcred{fill:none;stroke:#5A1F26;stroke-width:3.5;stroke-linecap:round}
 .g .arcv{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .35s;filter:drop-shadow(0 0 2px rgba(53,214,196,.5))}
 .g .arcv2{fill:none;stroke:var(--amber);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .35s;opacity:.9}
-.g .tick{stroke:#3A4452;stroke-width:1.5}
+.g .tick{stroke:#3A4452;stroke-width:1.5;stroke-linecap:round}
+.g .dotv{fill:#fff;opacity:0;transition:opacity .3s;filter:drop-shadow(0 0 3px rgba(53,214,196,.9))} .g.live .dotv{opacity:1}
 .g .num{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);text-align:center}
-.g .num b{display:block;font:300 40px/1 var(--cond);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--tx)}
+.g .num b{display:block;font:300 38px/1 var(--cond);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--tx)}
 .g .num small{display:block;font:500 9.5px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:5px}
 .g .sub{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:500 10.5px/1 var(--cond);letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;color:var(--mut);font-variant-numeric:tabular-nums}
 .g .sub b{color:var(--amber);font-weight:600}
@@ -90,8 +97,12 @@ a{color:var(--acc)}a:hover{color:var(--acc2)}
 /* ---- seletor de modo e abas */
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .seg2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-.seg button{padding:15px 6px;font-size:16px}
-.tabs{display:flex;gap:2px;margin:16px 0 8px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.seg button{padding:12px 6px;font-size:16px}
+.seg button small{display:block;font:500 9.5px/1 var(--cond);letter-spacing:.1em;margin-top:5px;opacity:.65;text-transform:none}
+.tabwrap{position:relative;margin:16px 0 8px}
+.tabwrap::after{content:"";position:absolute;right:0;top:0;bottom:1px;width:44px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--bg));opacity:0;transition:opacity .25s}
+.tabwrap.more::after{opacity:1}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:1;padding:12px 10px;font-size:13px;white-space:nowrap;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mut);min-height:40px}
 .tabs button.on{background:transparent;color:var(--acc);border-bottom-color:var(--acc);box-shadow:none}
@@ -103,11 +114,12 @@ section{display:none} section.on{display:block}
 #cellVal{font:300 72px/1 var(--cond);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--amber);text-shadow:0 0 18px rgba(255,176,32,.3);margin:4px 0}
 .pm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .pm button{font-size:36px;padding:16px 0;border-radius:10px;font-family:var(--sans);font-weight:300}
-select{font:600 14px var(--cond);letter-spacing:.06em;text-transform:uppercase;background:#182029;color:var(--tx);border:1px solid #2A3441;border-radius:8px;padding:12px;min-height:44px}
+select{font:600 14px var(--cond);letter-spacing:.06em;text-transform:uppercase;background:#182029;color:var(--tx);border:1px solid #46525F;border-radius:8px;padding:12px 30px 12px 12px;min-height:44px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%238E99A8' stroke-width='1.6'/></svg>");background-repeat:no-repeat;background-position:right 11px center}
 canvas.chart{width:100%;height:170px;display:block;touch-action:none}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td{padding:8px 4px;text-align:center;border-top:1px solid var(--line);font:500 16px/1 var(--cond)}
-tr.sel td{background:rgba(255,176,32,.12);color:var(--amber)} tr.cur td:first-child{color:var(--ok);font-weight:700}
+td.bar{background-image:linear-gradient(90deg,rgba(255,176,32,.22) var(--w,0%),transparent var(--w,0%));background-repeat:no-repeat;transition:background-image .3s}
+tr.sel td{background-color:rgba(255,176,32,.12);color:var(--amber)} tr.cur td:first-child{color:var(--ok);font-weight:700}
 .kv{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
 .kv:first-child{border-top:0}
 .kv>b{font:400 22px/1 var(--cond);font-variant-numeric:tabular-nums}
@@ -156,6 +168,19 @@ table.stt th{color:var(--mut);letter-spacing:.06em;text-transform:uppercase;font
 table.stt td:first-child,table.stt th:first-child{text-align:left}
 table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 #stSum{margin-top:6px;font:600 15px var(--cond);letter-spacing:.04em}
+/* ---- folha de confirmação (substitui confirm/prompt, que o Bluefy não mostra) */
+#sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,8,12,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+#sheet[hidden]{display:none}
+.sh{width:100%;max-width:520px;background:linear-gradient(180deg,#1A222C,#121820);border:1px solid #2E3945;border-radius:14px;padding:16px 14px;box-shadow:0 20px 50px rgba(0,0,0,.6);animation:sobe .22s ease-out}
+@keyframes sobe{from{transform:translateY(24px);opacity:0}}
+.sh .t{font:600 13px/1 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+.sh .m{font:16px/1.4 var(--sans);margin-bottom:14px}
+.sh input{width:100%;margin-bottom:12px}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:40;max-width:calc(100% - 32px);background:#1A222C;color:var(--tx);border:1px solid #2E3945;border-left:3px solid var(--acc);border-radius:8px;padding:10px 14px;font:500 14px/1.3 var(--sans);box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.err{border-left-color:var(--red)} #toast.good{border-left-color:var(--ok)}
+footer{margin:26px 2px 0;text-align:center;font:500 10px/1.6 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+footer b{color:var(--mut);font-weight:500}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -163,7 +188,7 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 
 <div class="row" id="top">
   <div id="brand">Honda 300<small>piggyback · Tornado · Sahara · CBX · CRF</small></div>
-  <div class="row"><span id="state">DESCONECTADO</span><button id="btnConn" class="on sm">Conectar</button></div>
+  <div class="row"><i id="pulse" aria-hidden="true"></i><span id="state">DESCONECTADO</span><button id="btnConn" class="on sm">Conectar</button></div>
 </div>
 <div class="card" id="nobt" style="margin-top:10px">Este navegador não tem Bluetooth Web. No iPhone, abra esta página no app <b>Bluefy</b>; no Android, use o Chrome.</div>
 
@@ -179,17 +204,17 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 
 <div class="gauges">
   <div class="g" id="gPct">
-    <svg viewBox="0 0 120 120" aria-hidden="true"><path class="arcbg" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path><path class="arcred" d="M92.4 92.4 A46 46 0 0 0 103.3 70"></path><path class="arcv" id="aPct" pathLength="100" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path></svg>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><line class="tick" x1="20.4" y1="99.6" x2="23.2" y2="96.8"></line><line class="tick" x1="8.3" y1="38.6" x2="12.0" y2="40.1"></line><line class="tick" x1="60.0" y1="4.0" x2="60.0" y2="8.0"></line><line class="tick" x1="111.7" y1="38.6" x2="108.0" y2="40.1"></line><line class="tick" x1="99.6" y1="99.6" x2="96.8" y2="96.8"></line><path class="arcbg" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path><path class="arcred" d="M92.4 92.4 A46 46 0 0 0 103.3 70"></path><path class="arcv" id="aPct" pathLength="100" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path><circle class="dotv" id="dPct" r="3" cx="27.6" cy="92.4"></circle></svg>
     <div class="num"><b id="vPct">--</b><small>comb. a mais %</small></div>
     <div class="sub">faixa <b id="gCell">—</b></div>
   </div>
   <div class="g" id="gT">
-    <svg viewBox="0 0 120 120" aria-hidden="true"><path class="arcbg" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path><path class="arcv2" id="aTair" pathLength="100" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path><path class="arcv" id="aTseen" pathLength="100" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path></svg>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><line class="tick" x1="20.4" y1="99.6" x2="23.2" y2="96.8"></line><line class="tick" x1="8.3" y1="38.6" x2="12.0" y2="40.1"></line><line class="tick" x1="60.0" y1="4.0" x2="60.0" y2="8.0"></line><line class="tick" x1="111.7" y1="38.6" x2="108.0" y2="40.1"></line><line class="tick" x1="99.6" y1="99.6" x2="96.8" y2="96.8"></line><path class="arcbg" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path><path class="arcv2" id="aTair" pathLength="100" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path><path class="arcv" id="aTseen" pathLength="100" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path><circle class="dotv" id="dTseen" r="3" cx="27.6" cy="92.4"></circle></svg>
     <div class="num"><b id="vTseen">--</b><small>central vê °C</small></div>
     <div class="sub">ar real <b id="vTair">--</b></div>
   </div>
   <div class="g" id="gTp">
-    <svg viewBox="0 0 120 120" aria-hidden="true"><path class="arcbg" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path><path class="arcv2" id="aOut" pathLength="100" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path><path class="arcv" id="aIn" pathLength="100" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path></svg>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><line class="tick" x1="20.4" y1="99.6" x2="23.2" y2="96.8"></line><line class="tick" x1="8.3" y1="38.6" x2="12.0" y2="40.1"></line><line class="tick" x1="60.0" y1="4.0" x2="60.0" y2="8.0"></line><line class="tick" x1="111.7" y1="38.6" x2="108.0" y2="40.1"></line><line class="tick" x1="99.6" y1="99.6" x2="96.8" y2="96.8"></line><path class="arcbg" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path><path class="arcv2" id="aOut" pathLength="100" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path><path class="arcv" id="aIn" pathLength="100" d="M27.6 92.4 A46 46 0 1 1 92.4 92.4"></path><circle class="dotv" id="dIn" r="3" cx="27.6" cy="92.4"></circle></svg>
     <div class="num"><b id="vIn">--</b><small>acelerador %</small></div>
     <div class="sub">env. <b id="vOut">--</b><span id="lamWrap" hidden> · λ <b id="vLam">--</b></span></div>
   </div>
@@ -197,12 +222,12 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 
 <h2>Modo</h2>
 <div class="seg">
-  <button data-mode="0">OFF</button>
-  <button data-mode="1">PASSAGEM</button>
-  <button data-mode="2">ATIVO</button>
+  <button data-mode="0">OFF<small>repouso</small></button>
+  <button data-mode="1">PASSAGEM<small>só monitora</small></button>
+  <button data-mode="2">ATIVO<small>corrigindo</small></button>
 </div>
 
-<div class="tabs">
+<div class="tabwrap"><div class="tabs">
   <button data-tab="chk">Checagem</button>
   <button data-tab="iat" class="on">Mistura</button>
   <button data-tab="tp">Retomada</button>
@@ -210,7 +235,7 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
   <button data-tab="scan">Scanner</button>
   <button data-tab="dtc">Códigos</button>
   <button data-tab="cal">Ajustes</button>
-</div>
+</div></div>
 
 <!-- ======================= CHECAGEM (pré-partida) -->
 <section id="tab-chk">
@@ -249,7 +274,7 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
   <div class="pm"><button class="adj" id="minus">−</button><button class="adj" id="plus">+</button></div>
   <div class="row" style="margin-top:10px">
     <button id="follow" class="on grow act">Seguir acelerador</button>
-    <select id="stepSel" style="font:inherit;background:#202833;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px">
+    <select id="stepSel">
       <option value="0.2">passo 0,2</option><option value="0.5" selected>passo 0,5</option><option value="1">passo 1,0</option>
     </select>
   </div>
@@ -370,7 +395,7 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 <div class="card">
   <div class="kv"><div>Versão no módulo</div><b id="vFw">--</b></div>
   <div class="row" style="margin:8px 0"><button id="otaBtn" class="grow act">Atualizar firmware pelo Wi-Fi</button></div>
-  <div class="mut">Sem cabo USB (fw 3.4+). O módulo desliga o Bluetooth e cria a rede Wi-Fi <b>PB-XR300</b> (senha <b>piggyback</b>). Conecte o celular ou o Mac nessa rede, abra <b>http://192.168.4.1</b>, escolha o arquivo .bin e toque em Gravar. Ele reinicia sozinho em ~20 s; depois reconecte o Bluetooth aqui. Também dá para entrar nesse modo segurando o botão do guidão por 8 s.</div>
+  <div class="mut">Sem cabo USB (fw 3.4+). O módulo desliga o Bluetooth e cria a rede Wi-Fi <b>Honda-300</b> (senha <b>piggyback</b>; em firmwares até 3.4.3 a rede chama <b>PB-XR300</b>). Conecte o celular ou o Mac nessa rede, abra <b>http://192.168.4.1</b>, escolha o arquivo .bin e toque em Gravar. Ele reinicia sozinho em ~20 s; depois reconecte o Bluetooth aqui. Também dá para entrar nesse modo segurando o botão do guidão por 8 s.</div>
 </div>
 <h2>Acelerador</h2>
 <div class="card">
@@ -389,6 +414,9 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 
 <h2>Mensagens</h2>
 <div class="card"><div class="log" id="log"></div></div>
+<footer>Honda 300 · piggyback · app <b>3.5.2</b> · fw <b id="fwFoot">--</b></footer>
+<div id="toast" role="status"></div>
+<div id="sheet" hidden><div class="sh"><div class="t" id="shT">confirmar</div><div class="m" id="shMsg"></div><input id="shIn" type="text" hidden><div class="row"><button id="shNo" class="grow">Cancelar</button><button id="shOk" class="grow on">Confirmar</button></div></div></div>
 
 <script>
 const SVC='6e400001-b5a3-f393-e0a9-e50e24dcca9e',RX='6e400002-b5a3-f393-e0a9-e50e24dcca9e',TX='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
@@ -399,7 +427,15 @@ const S={conn:false,iat:Array(9).fill(0),tp:Array(9).fill(0),acc:[150,0,150],cal
   tc:{mode:0,tp:20,rpmMin:2000,gear:0,lim:Array(7).fill(0),peak:Array(7).fill(0),rpm:0,drpm:0,pw:0,src:0,active:0,ev:0,pk:0,log:[]}};
 let dev=null,rxC=null,chain=Promise.resolve(),wake=null;
 const $=id=>document.getElementById(id);
-function log(m){const l=$('log');l.textContent=(new Date().toLocaleTimeString()+'  '+m+'\n'+l.textContent).slice(0,3000)}
+let toastT=0;
+function toast(m,kind){const t=$('toast');t.textContent=m;t.className='show'+(kind?' '+kind:'');clearTimeout(toastT);toastT=setTimeout(()=>t.className='',2600)}
+function log(m){const l=$('log');l.textContent=(new Date().toLocaleTimeString()+'  '+m+'\n'+l.textContent).slice(0,3000);toast(m,/falha|erro|sem resposta|cancelado|não/i.test(m)?'err':/conectado a|salv|gravad|OK|apagad|conferem/i.test(m)?'good':'')}
+// folha de confirmação (confirm/prompt nativos não aparecem no Bluefy)
+function ask(msg,o={}){return new Promise(res=>{const sh=$('sheet'),inp=$('shIn');$('shT').textContent=o.title||'confirmar';$('shMsg').textContent=msg;$('shOk').textContent=o.ok||'Confirmar';$('shOk').className='grow '+(o.danger?'danger':'on');
+  inp.hidden=o.input===undefined; if(!inp.hidden){inp.value=o.input;setTimeout(()=>inp.focus(),50)}
+  sh.hidden=false; const done=v=>{sh.hidden=true;$('shOk').onclick=$('shNo').onclick=sh.onclick=null;res(v)};
+  $('shOk').onclick=()=>done(inp.hidden?true:inp.value); $('shNo').onclick=()=>done(inp.hidden?false:null); sh.onclick=e=>{if(e.target===sh)done(inp.hidden?false:null)}})}
+document.addEventListener('pointerdown',e=>{if(e.target.closest('button')&&navigator.vibrate)try{navigator.vibrate(6)}catch(_){}})
 function rawlog(m){const l=$('rawLog');l.textContent=(m+'\n'+l.textContent).slice(0,3000)}
 // ---- Bluetooth: Web Bluetooth (Chrome/Bluefy) ou plugin nativo (app Capacitor no iPhone/Android)
 const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
@@ -414,8 +450,8 @@ const BT=CAP?{
     await this.ble.initialize({androidNeverForLocation:true});
     // busca sem janela nativa: pega o primeiro PB-XR300 que anunciar (até 8 s)
     const found=await new Promise(async(res,rej)=>{
-      let done=false; const t=setTimeout(()=>{if(!done){done=true;this.ble.stopLEScan().catch(()=>{});rej(new Error('nenhum módulo PB-XR300 por perto (módulo ligado? outro aparelho conectado?)'))}},8000);
-      const h=await this.ble.addListener('onScanResult',r=>{ const n=(r&&r.device&&r.device.name)||r.localName||''; if(!done&&/^PB-/i.test(n)){done=true;clearTimeout(t);this.ble.stopLEScan().catch(()=>{});h.remove&&h.remove();res(r.device)} });
+      let done=false; const t=setTimeout(()=>{if(!done){done=true;this.ble.stopLEScan().catch(()=>{});rej(new Error('nenhum módulo por perto (está ligado? outro celular conectado?)'))}},8000);
+      const h=await this.ble.addListener('onScanResult',r=>{ const n=(r&&r.device&&r.device.name)||r.localName||''; if(!done&&/^(PB-|Honda)/i.test(n)){done=true;clearTimeout(t);this.ble.stopLEScan().catch(()=>{});h.remove&&h.remove();res(r.device)} });
       try{ await this.ble.requestLEScan({services:[SVC],allowDuplicates:false}) }catch(e){ clearTimeout(t); done=true; rej(e) }
     });
     this.id=found.deviceId;
@@ -425,13 +461,13 @@ const BT=CAP?{
     await this.ble.addListener('notification|'+this.id+'|'+SVC+'|'+TX,h);
     await this.ble.addListener('notification|'+this.id+'|'+SVC.toUpperCase()+'|'+TX.toUpperCase(),h);
     await this.ble.startNotifications({deviceId:this.id,service:SVC,characteristic:TX});
-    return found.name||'PB-XR300';
+    return found.name||'Honda 300';
   },
   write(data){return this.ble.writeWithoutResponse({deviceId:this.id,service:SVC,characteristic:RX,value:toHex(data)})},
   disconnect(){if(this.ble&&this.id)this.ble.disconnect({deviceId:this.id})}
 }:{
   async connect(){
-    dev=await navigator.bluetooth.requestDevice({filters:[{services:[SVC]},{namePrefix:'PB-'}],optionalServices:[SVC]});
+    dev=await navigator.bluetooth.requestDevice({filters:[{services:[SVC]},{namePrefix:'PB-'},{namePrefix:'Honda'}],optionalServices:[SVC]});
     dev.addEventListener('gattserverdisconnected',onDisc);
     const g=await dev.gatt.connect(); const svc=await g.getPrimaryService(SVC);
     rxC=await svc.getCharacteristic(RX); const txC=await svc.getCharacteristic(TX);
@@ -445,11 +481,13 @@ function send(cmd){ if(!S.conn){log('não conectado: '+cmd);return}
   const data=new TextEncoder().encode(cmd+'\n');
   chain=chain.then(()=>BT.write(data)).catch(e=>log('erro: '+e.message)); }
 async function connect(){
+  const b=$('btnConn'); b.disabled=true; b.classList.add('busy'); b.textContent='procurando…';
   try{
     const name=await BT.connect();
     S.conn=true; $('btnConn').textContent='Desconectar'; $('btnConn').classList.remove('on'); log('conectado a '+name);
     rxBuf='';send('GET'); try{wake=await navigator.wakeLock.request('screen')}catch(_){}
   }catch(e){log('falha ao conectar: '+e.message)}
+  b.disabled=false; b.classList.remove('busy'); if(!S.conn)b.textContent='Conectar';
   render();
 }
 function onDisc(){S.conn=false;rxC=null;$('btnConn').textContent='Conectar';$('btnConn').classList.add('on');log('desconectado — o módulo continua com o mapa salvo');render()}
@@ -479,7 +517,9 @@ function onLine(s){
   render();
 }
 // ---- abas
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='tab-'+b.dataset.tab));draw()});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='tab-'+b.dataset.tab));try{b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(_){}draw()});
+const tabsEl=document.querySelector('.tabs'),tabWrap=document.querySelector('.tabwrap');
+function tabsMore(){tabWrap.classList.toggle('more',tabsEl.scrollLeft+tabsEl.clientWidth<tabsEl.scrollWidth-6)} tabsEl.addEventListener('scroll',tabsMore,{passive:true}); window.addEventListener('resize',tabsMore); setTimeout(tabsMore,100);
 // ---- modo / presets
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>send('MODE '+b.dataset.mode));
 document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>send('PRESET '+b.dataset.pre));
@@ -493,11 +533,11 @@ $('tplus').onclick=()=>bumpT(+$('stepSel').value); $('tminus').onclick=()=>bumpT
 document.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const k=+b.dataset.acc,d=+b.dataset.d;const a=S.acc.slice();a[k]=Math.round((a[k]+d)*10)/10;
   a[0]=Math.max(25,Math.min(2000,a[0]));a[1]=Math.max(0,Math.min(10,a[1]));a[2]=Math.max(20,Math.min(2000,a[2]));S.acc=a;render();send('ACC '+a.join(' '))});
 $('save').onclick=$('save2').onclick=()=>send('SAVE');
-$('zero').onclick=()=>{if(confirm('Zerar as duas curvas e o reforço do preset ativo?'))send('ZERO')};
-$('autoBtn').onclick=()=>{const on=!S.auto;if(!on||confirm('Ligar o acerto automático? Ele só muda a mistura com a wideband ligada e o módulo em ATIVO, e nunca passa de +8 %.'))send('AUTO '+(on?1:0))};
-$('lrnCommit').onclick=()=>{if(confirm('Somar o aprendido ao preset ativo e salvar na memória?'))send('LEARN COMMIT')};
-$('lrnReset').onclick=()=>{if(confirm('Zerar o que foi aprendido?'))send('LEARN RESET')};
-$('defaults').onclick=e=>{e.preventDefault();if(confirm('Carregar o preset 1 (original), o 2 (escape livre) e os alvos de λ padrão? Depois toque em Salvar.'))send('DEFAULTS')};
+$('zero').onclick=async()=>{if(await ask('Zerar as duas curvas e o reforço do preset ativo?',{ok:'Zerar',danger:true}))send('ZERO')};
+$('autoBtn').onclick=async()=>{const on=!S.auto;if(!on||await ask('Ligar o acerto automático? Ele só muda a mistura com a wideband ligada e o módulo em ATIVO, e nunca passa de +8 %.',{ok:'Ligar'}))send('AUTO '+(on?1:0))};
+$('lrnCommit').onclick=async()=>{if(await ask('Somar o aprendido ao preset ativo e salvar na memória?',{ok:'Gravar'}))send('LEARN COMMIT')};
+$('lrnReset').onclick=async()=>{if(await ask('Zerar o que foi aprendido?',{ok:'Zerar',danger:true}))send('LEARN RESET')};
+$('defaults').onclick=async e=>{e.preventDefault();if(await ask('Carregar o preset 1 (original), o 2 (escape livre) e os alvos de λ padrão? Depois toque em Salvar.',{ok:'Carregar'}))send('DEFAULTS')};
 function renderAuto(){
   const b=$('autoBtn');b.textContent=S.auto?'ligado':'desligado';b.classList.toggle('on',!!S.auto);
   const row=(lab,arr,f)=>'<tr><td>'+lab+'</td>'+arr.map(f).join('')+'</tr>';
@@ -509,11 +549,11 @@ function renderAuto(){
 // ---- tração (monitor)
 $('tcBtn').onclick=()=>send('TC '+(S.tc.mode?0:1));
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>send('TCG '+b.dataset.g));
-$('tcAuto').onclick=()=>{if(confirm('Definir cada limite como 1,5 × o maior rpm/s visto sem patinar naquela marcha? Marchas sem pico ficam como estão.'))send('TCAUTO')};
+$('tcAuto').onclick=async()=>{if(await ask('Definir cada limite como 1,5 × o maior rpm/s visto sem patinar naquela marcha? Marchas sem pico ficam como estão.',{ok:'Calcular'}))send('TCAUTO')};
 $('tcPeakClr').onclick=()=>send('TCPEAK');
 $('tcTpSet').onclick=()=>send('TCTP '+(+$('tcTp').value));
 $('tcRpmSet').onclick=()=>send('TCRPM '+(+$('tcRpmMin').value));
-$('tcLog').onclick=()=>send('TCLOG'); $('tcClr').onclick=()=>{if(confirm('Apagar os eventos gravados?'))send('TCCLR')}; $('tcSave').onclick=()=>send('SAVE');
+$('tcLog').onclick=()=>send('TCLOG'); $('tcClr').onclick=async()=>{if(await ask('Apagar os eventos gravados?',{ok:'Apagar',danger:true}))send('TCCLR')}; $('tcSave').onclick=()=>send('SAVE');
 function renderTcCfg(){
   const c=S.tc;
   $('tcLim').innerHTML=c.lim.map((v,i)=>'<input type="number" step="100" value="'+v.toFixed(0)+'" data-l="'+i+'">').join('');
@@ -536,12 +576,11 @@ function renderTc(){
   if(c.ev&&!$('tcN').textContent)$('tcN').textContent='('+c.ev+' desde que ligou)';
 }
 // ---- ajustes
-$('calLo').onclick=()=>{if(confirm('Acelerador totalmente FECHADO, ignição ligada, motor desligado?'))send('CAL LO')};
-$('calHi').onclick=()=>{if(confirm('Acelerador totalmente ABERTO, ignição ligada, motor desligado?'))send('CAL HI')};
+$('calLo').onclick=async()=>{if(await ask('Acelerador totalmente FECHADO, ignição ligada, motor desligado?',{ok:'Capturar'}))send('CAL LO')};
+$('calHi').onclick=async()=>{if(await ask('Acelerador totalmente ABERTO, ignição ligada, motor desligado?',{ok:'Capturar'}))send('CAL HI')};
 let otaArm=0;
-$('otaBtn').onclick=()=>{ if(!S.conn){log('conecte o módulo');return}
-  const b=$('otaBtn'); if(Date.now()-otaArm<6000){ otaArm=0; b.textContent='Atualizar firmware pelo Wi-Fi'; send('OTA'); log('modo de atualização pedido: procure a rede Wi-Fi PB-XR300'); return }
-  otaArm=Date.now(); b.textContent='Toque de novo para confirmar (o Bluetooth vai desligar)'; setTimeout(()=>{ if(otaArm){otaArm=0; b.textContent='Atualizar firmware pelo Wi-Fi'} },6000) };
+$('otaBtn').onclick=async()=>{ if(!S.conn){log('conecte o módulo');return}
+  if(await ask('O módulo vai desligar o Bluetooth e criar a rede Wi-Fi de atualização por 10 minutos. Continuar?',{ok:'Entrar no modo Wi-Fi',title:'firmware'})){ send('OTA'); log('modo de atualização pedido: procure a rede Wi-Fi Honda-300 (ou PB-XR300)') } };
 $('calVref').onclick=()=>{const v=+$('vrefIn').value;if(v>4&&v<6)send('CAL VREF '+v.toFixed(3));else log('informe a tensão medida (ex.: 5.02)')};
 $('calIat').onclick=()=>{const v=+$('iatIn').value;if($('iatIn').value!=='')send('CAL IAT '+v.toFixed(1));else log('informe a temperatura do ar')};
 $('ladSet').onclick=()=>{const v=$('ladIn').value.trim().split(/\s+/);if(v.length===6&&v.every(x=>+x>=5&&+x<=2000))send('LAD '+v.join(' '));else log('informe os 6 valores da escada')};
@@ -550,10 +589,10 @@ $('clr').onclick=()=>send('CLR');
 // ---- scanner
 $('scanBtn').onclick=()=>send('SCAN '+((S.st&8)?0:1));
 $('rawSend').onclick=()=>{const v=$('rawIn').value.trim();if(v)send('RAW '+v)};
-$('tblSet').onclick=()=>{const v=prompt('Tabelas a varrer (hex, separadas por espaço)',$('tblTxt').textContent);if(v){$('tblTxt').textContent=v;send('TABLES '+v)}};
+$('tblSet').onclick=async()=>{const v=await ask('Tabelas a varrer (hex, separadas por espaço)',{ok:'Aplicar',input:$('tblTxt').textContent,title:'scanner'});if(v){$('tblTxt').textContent=v;send('TABLES '+v)}};
 // ---- SCS
-$('scsBtn').onclick=()=>{const on=!(S.st&4);if(!on||confirm('Fechar o jumper SCS agora? Faça isso só com a moto parada.'))send('SCS '+(on?1:0))};
-$('seqSend').onclick=()=>{const v=$('seqIn').value.trim();if(v&&confirm('Executar a sequência '+v+' ms com o jumper?'))send('SCSSEQ '+v)};
+$('scsBtn').onclick=async()=>{const on=!(S.st&4);if(!on||await ask('Fechar o jumper SCS agora? Faça isso só com a moto parada.',{ok:'Fechar',danger:true}))send('SCS '+(on?1:0))};
+$('seqSend').onclick=async()=>{const v=$('seqIn').value.trim();if(v&&await ask('Executar a sequência '+v+' ms com o jumper?',{ok:'Executar'}))send('SCSSEQ '+v)};
 // assistente do ABS (manual 4-37): o módulo fecha o jumper; a alavanca e a luz são com você
 const WIZ=[
  'Chave ligada, moto parada. Toque em Iniciar.',
@@ -593,7 +632,7 @@ function drawChart(cv,arr,sel,lo,hi){
 function pick(cv,e,key){const r=cv.getBoundingClientRect(),pad=24,t=(e.clientX-r.left-pad)/(r.width-pad*2)*100;let best=1,d=1e9;for(let i=1;i<9;i++){const k=Math.abs(BP[i]-t);if(k<d){d=k;best=i}}S[key]=best;S.follow=false;render()}
 $('chartI').addEventListener('pointerdown',e=>pick($('chartI'),e,'sel')); $('chartT').addEventListener('pointerdown',e=>pick($('chartT'),e,'selT'));
 function draw(){drawChart($('chartI'),S.iat,S.sel,0,8);drawChart($('chartT'),S.tp,S.selT,-8,8)}
-function fillTable(id,arr,sel){for(let i=1;i<9;i++){const tr=$(id).querySelector(`tr[data-i="${i}"]`);const v=arr[i]||0;tr.children[1].textContent=(v>0?'+':'')+v.toFixed(1);tr.classList.toggle('sel',i===sel);tr.classList.toggle('cur',S.conn&&i===S.cell)}}
+function fillTable(id,arr,sel){for(let i=1;i<9;i++){const tr=$(id).querySelector(`tr[data-i="${i}"]`);const v=arr[i]||0;tr.children[1].textContent=(v>0?'+':'')+v.toFixed(1);tr.children[1].className='bar';tr.children[1].style.setProperty('--w',Math.min(100,Math.abs(v)/8*100).toFixed(0)+'%');tr.classList.toggle('sel',i===sel);tr.classList.toggle('cur',S.conn&&i===S.cell)}}
 // ---- render
 function render(){
   const c=S.conn;
@@ -602,7 +641,7 @@ function render(){
   $('vRef').textContent=c?S.vref.toFixed(2)+' V':'--'; $('vErr').textContent=c?S.err.toFixed(2)+' %':'--';
   $('vCal').textContent=S.cal[0].toFixed(3)+' → '+S.cal[1].toFixed(3); $('vNtc').textContent=c?S.rntc.toFixed(0)+' Ω · '+S.rpu.toFixed(0)+' Ω':'--';
   $('vLad').textContent=c?(S.st&1?'passo '+S.code+' = '+S.rlad.toFixed(0)+' Ω':'bypass (S7 fechado)'):'--';
-  $('fw').textContent=S.fw||'--'; $('tpen').textContent=S.tpen?'ligado':'desligado'; $('tpen').classList.toggle('on',!!S.tpen);
+  $('fw').textContent=S.fw||'--'; $('fwFoot').textContent=S.fw||'--'; $('tpen').textContent=S.tpen?'ligado':'desligado'; $('tpen').classList.toggle('on',!!S.tpen);
   const st=$('state'); st.className='';
   if(!c){st.textContent='DESCONECTADO'}
   else if(S.fault){st.className='bad';st.textContent='FALHA '+(S.fault&1?'5V ':'')+(S.fault&2?'IAT ':'')+(S.fault&4?'TP ':'')+(S.fault&8?'SAÍDA TP':'')}
@@ -623,9 +662,11 @@ function render(){
   draw();
   gauges();
 }
-function arc(id,v,max){const e=$(id);if(e)e.style.strokeDasharray=(S.conn?Math.max(0,Math.min(100,v/max*100)):0)+' 100'}
+function arc(id,v,max,dot){const f=S.conn?Math.max(0,Math.min(100,v/max*100)):0;const e=$(id);if(e)e.style.strokeDasharray=f+' 100';
+  if(dot){const d=$(dot);if(d){const a=(-135+270*f/100-90)*Math.PI/180;d.setAttribute('cx',(60+46*Math.cos(a)).toFixed(1));d.setAttribute('cy',(60+46*Math.sin(a)).toFixed(1))}}}
 function gauges(){
-  arc('aPct',S.pct,8); arc('aTair',S.tair,60); arc('aTseen',S.tseen,60); arc('aIn',S.tpIn,100); arc('aOut',S.tpOut,100);
+  arc('aPct',S.pct,8,'dPct'); arc('aTair',S.tair,60); arc('aTseen',S.tseen,60,'dTseen'); arc('aIn',S.tpIn,100,'dIn'); arc('aOut',S.tpOut,100);
+  document.querySelectorAll('.g').forEach(g=>g.classList.toggle('live',S.conn));
   $('gCell').textContent=S.conn?BP[S.cell]+'%':'—'; $('lamWrap').hidden=!(S.conn&&S.lamV>0);
   const sc=$('ledScs'); if(sc) sc.classList.toggle('on',S.conn&&!!(S.st&4));
 }
@@ -638,7 +679,7 @@ function ckBtnObserve(){ if(!S.conn)return; if(CK.btnPreset===null){CK.btnPreset
 function renderCheck(){
   const now=Date.now(), c=S.conn, alive=c&&(now-CK.lastT<2500);
   // 12 V
-  ckSet('c12',alive?'ok':(c?'wait':'bad'),alive?'ok':'--'); ledSet('led12',alive?'ok':(c?'wait':''));
+  ckSet('c12',alive?'ok':(c?'wait':'bad'),alive?'ok':'--'); ledSet('led12',alive?'ok':(c?'wait':'')); $('pulse').classList.toggle('live',alive);
   if(!alive){['c5','cIatS','cIatE','cTpS','cTpE','cWdir','cBtn','cK','cInj'].forEach(i=>ckSet(i,null,'--'));['led5','ledIat','ledTp','ledK','ledInj'].forEach(ledSet);$('chkSum').className='';$('chkSum').textContent=c?'aguardando telemetria…':'conecte o módulo';return}
   // 5 V
   const v5=S.vref, ok5=v5>=4.75&&v5<=5.25; ckSet('c5',ok5?'ok':'bad',v5.toFixed(2)+' V'); ledSet('led5',ok5?'ok':'bad');
@@ -691,7 +732,7 @@ $('chkReset').onclick=()=>{CK.tpMax=0;CK.tpSeen=false;CK.btnPreset=null;CK.btnOk
 setInterval(renderCheck,700);
 function relatorio(){
   const L=[]; const d=new Date();
-  L.push('RELATORIO PIGGYBACK '+d.toLocaleString('pt-BR')+' · app 3.5.1 · fw '+(S.fw||'?'));
+  L.push('RELATORIO PIGGYBACK '+d.toLocaleString('pt-BR')+' · app 3.5.2 · fw '+(S.fw||'?'));
   L.push('conectado: '+S.conn+' · modo '+['OFF','PASSAGEM','ATIVO'][S.mode]+' · preset '+(S.preset+1)+' · falha '+S.fault+' · st '+S.st+' · tpen '+S.tpen);
   L.push('ar real '+S.tair.toFixed(1)+' C · central ve '+S.tseen.toFixed(1)+' C · comb a mais '+S.pct.toFixed(2)+' % · rNtc '+S.rntc.toFixed(0)+' ohm · rPull '+S.rpu.toFixed(0)+' ohm');
   L.push('escada: passo '+S.code+' = '+S.rlad.toFixed(0)+' ohm · celula '+S.cell);
@@ -706,7 +747,7 @@ function relatorio(){
   return L.join('\n');
 }
 $('chkCopy').onclick=()=>{const t=relatorio();const b=$('chkCopy');const done=()=>{b.textContent='Copiado — cole no chat';setTimeout(()=>b.textContent='Copiar relatório',2500)};
-  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>{prompt('Copie o texto:',t)}); else prompt('Copie o texto:',t)};
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>ask('Copie o texto:',{input:t,ok:'Fechar',title:'relatório'})); else ask('Copie o texto:',{input:t,ok:'Fechar',title:'relatório'})};
 
 window.addEventListener('resize',draw);
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&S.conn){try{wake=await navigator.wakeLock.request('screen')}catch(_){}}});
