@@ -9,3 +9,7 @@ cp node_modules/@capacitor/core/dist/capacitor.js www/capacitor.js   # expõe ca
 sed -i '' -e 's|<link rel="manifest" href="manifest.webmanifest">||' -e "s|if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}||" www/index.html 2>/dev/null || \
 sed -i -e 's|<link rel="manifest" href="manifest.webmanifest">||' -e "s|if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}||" www/index.html
 echo "www/ atualizado a partir de ../index.html"
+# ícone do app (se o projeto iOS já existir)
+ICONDIR=ios/App/App/Assets.xcassets/AppIcon.appiconset
+[ -d "$ICONDIR" ] && cp resources/AppIcon-1024.png "$ICONDIR/AppIcon-1024.png"
+true
