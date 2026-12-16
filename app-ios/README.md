@@ -16,9 +16,9 @@ cd app-ios
 npm install                 # Capacitor + plugin Bluetooth
 npm run www                 # copia ../index.html para www/
 npx cap add ios             # cria a pasta ios/ (projeto Xcode)
-bash setup-ios.sh           # permissões de Bluetooth no Info.plist, nome e ícone
+bash setup-ios.sh           # permissões, UIScene (iOS 26), iOS 15, ícone
 npx cap sync ios            # instala o plugin no projeto (CocoaPods)
-npx cap open ios            # abre no Xcode
+npx cap open ios            # abre no Xcode (abre o App.xcworkspace)
 ```
 No Xcode:
 1. Selecione o alvo **App** → aba **Signing & Capabilities** → marque *Automatically manage signing* e escolha o seu **Team**. O Bundle ID é `com.fparanhos.pbxr300` (mude em `capacitor.config.json` se quiser outro, antes do `cap add ios`).
@@ -48,6 +48,7 @@ Para a App Store de verdade é o mesmo Archive, mais a ficha do app (capturas de
 - "No Account for Team …" → Xcode → Settings → Accounts → + → Apple ID da conta de desenvolvedor; depois Signing & Capabilities → Team.
 - "Developer Mode disabled" → no iPhone: Ajustes → Privacidade e Segurança → Modo Desenvolvedor → ativar (reinicia).
 - Abra sempre o **App.xcworkspace** (não o App.xcodeproj): só o workspace enxerga os Pods.
+- App abre **preto** e o Xcode pausa em EXC_BREAKPOINT no AppDelegate com "UIScene life cycle is required for apps built with this SDK" → é o iOS 26; `setup-ios.sh` já adiciona o SceneDelegate e o `UIApplicationSceneManifest` no Info.plist (feito em 15/12).
 - `pod install` falha → `sudo gem install cocoapods` e repita `npx cap sync ios`; em Mac Apple Silicon às vezes é `arch -x86_64 pod install` dentro de `ios/App`.
 - "Signing for App requires a development team" → passo 1 do Xcode.
 - Lista de Bluetooth vazia → o módulo precisa estar ligado e sem outra conexão ativa (desconecte o Bluefy/Chrome antes).

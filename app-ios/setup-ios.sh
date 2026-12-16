@@ -17,4 +17,30 @@ cat > "$ICONDIR/Contents.json" <<'JSON'
 { "images": [ { "filename": "AppIcon-1024.png", "idiom": "universal", "platform": "ios", "size": "1024x1024" } ],
   "info": { "author": "xcode", "version": 1 } }
 JSON
+
+# iOS 26+: o SDK exige o ciclo de vida por cenas (UIScene); o modelo do Capacitor não traz. Sem isto o app abre preto e trava.
+python3 - <<'PY'
+import plistlib
+p='ios/App/App/Info.plist'; d=plistlib.load(open(p,'rb'))
+d['UIApplicationSceneManifest']={'UIApplicationSupportsMultipleScenes':False,'UISceneConfigurations':{'UIWindowSceneSessionRoleApplication':[{'UISceneConfigurationName':'Default Configuration','UISceneStoryboardFile':'Main','UISceneDelegateClassName':'$(PRODUCT_MODULE_NAME).SceneDelegate'}]}}
+d['UIRequiredDeviceCapabilities']=['arm64']
+plistlib.dump(d,open(p,'wb'))
+PY
+grep -q "class SceneDelegate" ios/App/App/AppDelegate.swift || cat >> ios/App/App/AppDelegate.swift <<'SWIFT'
+
+// iOS 26: o SDK exige o ciclo de vida por cenas (UIScene). O storyboard Main é carregado na janela da cena.
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        guard let url = URLContexts.first?.url else { return }
+        _ = ApplicationDelegateProxy.shared.application(UIApplication.shared, open: url, options: [:])
+    }
+}
+SWIFT
+# iOS mínimo 15 (o Xcode 26 recusa 14.0)
+sed -i '' -e "s/platform :ios, '14.0'/platform :ios, '15.0'/" ios/App/Podfile 2>/dev/null || sed -i -e "s/platform :ios, '14.0'/platform :ios, '15.0'/" ios/App/Podfile
+sed -i '' -e 's/IPHONEOS_DEPLOYMENT_TARGET = 14.0/IPHONEOS_DEPLOYMENT_TARGET = 15.0/g' ios/App/App.xcodeproj/project.pbxproj 2>/dev/null || sed -i -e 's/IPHONEOS_DEPLOYMENT_TARGET = 14.0/IPHONEOS_DEPLOYMENT_TARGET = 15.0/g' ios/App/App.xcodeproj/project.pbxproj
+grep -q "IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'" ios/App/Podfile || perl -0pi -e "s/post_install do \|installer\|\n  assertDeploymentTarget\(installer\)\nend/post_install do |installer|\n  assertDeploymentTarget(installer)\n  installer.pods_project.targets.each do |t|\n    t.build_configurations.each { |c| c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0' }\n  end\nend/" ios/App/Podfile
+
 echo "Info.plist e ícone configurados. Agora: npm run ios:sync && npm run ios:open"
