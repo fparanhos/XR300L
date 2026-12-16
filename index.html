@@ -10,6 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>PB-XR300 · app 3.5.0</title>
+<script src="capacitor.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@300;400;500;600&display=swap">
 <style>
@@ -393,7 +394,8 @@ const fromHex=h=>new Uint8Array((h||'').trim().split(/\s+/).filter(Boolean).map(
 const BT=CAP?{
   ble:null,id:null,
   async connect(){
-    this.ble=window.Capacitor.registerPlugin('BluetoothLe');
+    const reg=(window.capacitorExports&&window.capacitorExports.registerPlugin)||(window.Capacitor&&window.Capacitor.registerPlugin); if(!reg) throw new Error('camada nativa do Capacitor não carregou (capacitor.js)');
+    this.ble=reg('BluetoothLe');
     await this.ble.initialize({androidNeverForLocation:true});
     const d=await this.ble.requestDevice({services:[SVC],optionalServices:[SVC],namePrefix:'PB-'});
     this.id=d.deviceId;
