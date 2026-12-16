@@ -16,7 +16,7 @@
 <style>
 /* Painel XR300L — tema esportivo (mesma linguagem do painel digital: grafite, Barlow Condensed, ciano + vermelho) */
 :root{--bg:#0B0E13;--card:#121820;--card2:#161D27;--line:#1F2731;--tx:#ECF0F4;--mut:#8E99A8;--dim:#2C3540;
- --acc:#35D6C4;--acc2:#7FE6DA;--red:#FF4D5E;--ok:#4CBF6A;--bad:#FF4D5E;--info:#FFB020;--amber:#FFB020; /* 3 cores: ciano (estado/estrutura), âmbar (mapa/valores editáveis/atenção), vermelho (falha/destrutivo) */
+ --acc:#35D6C4;--acc2:#7FE6DA;--red:#E53935;--ok:#4CBF6A;--bad:#E53935;--info:#FFB020;--amber:#FFB020; /* 3 cores: ciano (estado/estrutura), âmbar (mapa/valores editáveis/atenção), vermelho (falha/destrutivo) */
  --cond:'Barlow Condensed',system-ui,sans-serif;--sans:'Barlow',system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
@@ -44,7 +44,7 @@ button.act.on{background:var(--acc);color:#06201C}
 button.adj{color:var(--amber);border-color:rgba(255,176,32,.7);background:rgba(255,176,32,.10)}
 button.tog{border-style:dashed;border-color:#5A6775;color:var(--mut)}
 button.tog.on{border-style:solid;background:rgba(53,214,196,.18);color:var(--acc);border-color:var(--acc);box-shadow:none}
-button.danger{border-color:rgba(255,77,94,.8);color:var(--red);background:#141B23 repeating-linear-gradient(135deg,rgba(255,77,94,.14) 0 2px,transparent 2px 8px)}
+button.danger{border-color:rgba(229,57,53,.8);color:var(--red);background:#141B23 repeating-linear-gradient(135deg,rgba(229,57,53,.14) 0 2px,transparent 2px 8px)}
 button.sm{padding:8px 10px;font-size:13px;min-height:36px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .grow{flex:1}
@@ -64,7 +64,7 @@ a{color:var(--acc)}a:hover{color:var(--acc2)}
 .led svg{width:30px;height:24px;display:block;fill:none;stroke:var(--dim);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s,filter .2s}
 .led svg .dot{fill:var(--dim);stroke:none}
 .led.ok{color:var(--mut)} .led.ok svg{stroke:var(--ok);filter:none} .led.ok svg .dot{fill:var(--ok)}
-.led.bad{color:var(--red)} .led.bad svg{stroke:var(--red);filter:drop-shadow(0 0 2px rgba(255,77,94,.5));animation:pisca .8s steps(1) infinite} .led.bad svg .dot{fill:var(--red)}
+.led.bad{color:var(--red)} .led.bad svg{stroke:var(--red);filter:none;animation:pisca .8s steps(1) infinite} .led.bad svg .dot{fill:var(--red)}
 .led.wait{color:var(--amber)} .led.wait svg{stroke:var(--amber);filter:drop-shadow(0 0 2px rgba(255,176,32,.45))} .led.wait svg .dot{fill:var(--amber)}
 .led.on{color:var(--amber)} .led.on svg{stroke:var(--amber);filter:drop-shadow(0 0 2px rgba(255,176,32,.5))} .led.on svg .dot{fill:var(--info)}
 /* ---- mostradores em arco */
