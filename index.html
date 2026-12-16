@@ -395,17 +395,22 @@ const BT=CAP?{
   ble:null,id:null,
   async connect(){
     const reg=(window.capacitorExports&&window.capacitorExports.registerPlugin)||(window.Capacitor&&window.Capacitor.registerPlugin); if(!reg) throw new Error('camada nativa do Capacitor não carregou (capacitor.js)');
-    this.ble=reg('BluetoothLe');
+    this.ble=this.ble||reg('BluetoothLe');
     await this.ble.initialize({androidNeverForLocation:true});
-    const d=await this.ble.requestDevice({services:[SVC],optionalServices:[SVC],namePrefix:'PB-'});
-    this.id=d.deviceId;
-    await this.ble.connect({deviceId:this.id});
-    this.ble.addListener('disconnected|'+this.id,()=>onDisc());
+    // busca sem janela nativa: pega o primeiro PB-XR300 que anunciar (até 8 s)
+    const found=await new Promise(async(res,rej)=>{
+      let done=false; const t=setTimeout(()=>{if(!done){done=true;this.ble.stopLEScan().catch(()=>{});rej(new Error('nenhum módulo PB-XR300 por perto (módulo ligado? outro aparelho conectado?)'))}},8000);
+      const h=await this.ble.addListener('onScanResult',r=>{ const n=(r&&r.device&&r.device.name)||r.localName||''; if(!done&&/^PB-/i.test(n)){done=true;clearTimeout(t);this.ble.stopLEScan().catch(()=>{});h.remove&&h.remove();res(r.device)} });
+      try{ await this.ble.requestLEScan({services:[SVC],allowDuplicates:false}) }catch(e){ clearTimeout(t); done=true; rej(e) }
+    });
+    this.id=found.deviceId;
+    await this.ble.connect({deviceId:this.id,timeout:10000});
+    await this.ble.addListener('disconnected|'+this.id,()=>onDisc());
     const h=ev=>onChunk(new TextDecoder().decode(fromHex(ev.value)));
-    this.ble.addListener('notification|'+this.id+'|'+SVC+'|'+TX,h);
-    this.ble.addListener('notification|'+this.id+'|'+SVC.toUpperCase()+'|'+TX.toUpperCase(),h);
+    await this.ble.addListener('notification|'+this.id+'|'+SVC+'|'+TX,h);
+    await this.ble.addListener('notification|'+this.id+'|'+SVC.toUpperCase()+'|'+TX.toUpperCase(),h);
     await this.ble.startNotifications({deviceId:this.id,service:SVC,characteristic:TX});
-    return d.name||'PB-XR300';
+    return found.name||'PB-XR300';
   },
   write(data){return this.ble.writeWithoutResponse({deviceId:this.id,service:SVC,characteristic:RX,value:toHex(data)})},
   disconnect(){if(this.ble&&this.id)this.ble.disconnect({deviceId:this.id})}
