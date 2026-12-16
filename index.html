@@ -35,7 +35,15 @@ h4{font:600 15px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase;m
 button{font:600 15px/1.1 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--tx);background:#182029;border:1px solid #2A3441;border-radius:8px;padding:13px 14px;min-height:44px;cursor:pointer}
 button:active{transform:scale(.97);background:#223040}
 button.on{background:var(--acc);color:#06201C;border-color:var(--acc);box-shadow:0 0 14px rgba(53,214,196,.35)}
-button.danger{border-color:var(--red);color:var(--red);background:transparent}
+/* famílias de botão — mesma paleta, diferenciadas pelo preenchimento:
+   .on = estado selecionado (cheio) · .act = ação que inicia/para algo (trama diagonal) ·
+   .adj = aplicar/calibrar (tinta translúcida) · .tog = liga/desliga (borda tracejada) · .danger = destrutivo (trama vermelha) */
+button.act{color:var(--acc);border-color:rgba(53,214,196,.55);background:#141B23 repeating-linear-gradient(135deg,rgba(53,214,196,.16) 0 2px,transparent 2px 8px)}
+button.act.on{background:var(--acc);color:#06201C}
+button.adj{color:var(--acc);border-color:rgba(53,214,196,.35);background:rgba(53,214,196,.10)}
+button.tog{border-style:dashed;border-color:#3A4452;color:var(--mut)}
+button.tog.on{border-style:solid;background:rgba(53,214,196,.18);color:var(--acc);border-color:var(--acc);box-shadow:none}
+button.danger{border-color:rgba(255,77,94,.6);color:var(--red);background:#141B23 repeating-linear-gradient(135deg,rgba(255,77,94,.14) 0 2px,transparent 2px 8px)}
 button.sm{padding:8px 10px;font-size:13px;min-height:36px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .grow{flex:1}
@@ -148,7 +156,7 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 <body>
 
 <div class="row" id="top">
-  <div id="brand">Honda 300<small>piggyback · Tornado · Sahara · CBX</small></div>
+  <div id="brand">Honda 300<small>piggyback · Tornado · Sahara · CBX · CRF</small></div>
   <div class="row"><span id="state">DESCONECTADO</span><button id="btnConn" class="on sm">Conectar</button></div>
 </div>
 <div class="card" id="nobt" style="margin-top:10px">Este navegador não tem Bluetooth Web. No iPhone, abra esta página no app <b>Bluefy</b>; no Android, use o Chrome.</div>
@@ -210,14 +218,14 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
   <div class="chk" id="cTpE"><i></i><div><b>Central recebe o TP</b><small>fio Bl lado central (TB1.6) · desvio entre os lados &lt; 3 %</small></div><span class="v" id="cTpEv">--</span></div>
   <div class="chk" id="cWdir"><i></i><div><b>Sentido do fio W</b><small>opcional: ponha em ATIVO com +1 % ou mais na faixa atual · "central vê" tem que ficar <u>abaixo</u> de "ar real"</small></div><span class="v" id="cWdirv">--</span></div>
   <div class="chk" id="cBtn"><i></i><div><b>Botão do guidão</b><small><u>Dê um toque curto no botão</u> (o preset muda; depois volte ao seu)</small></div><span class="v" id="cBtnv">--</span></div>
-  <div class="chk" id="cK"><i></i><div><b>K-line / DLC</b><small>plugue do diagnóstico · a central responde ao scanner</small></div><button class="sm" id="cKbtn">Testar</button></div>
+  <div class="chk" id="cK"><i></i><div><b>K-line / DLC</b><small>plugue do diagnóstico · a central responde ao scanner</small></div><button class="sm adj" id="cKbtn">Testar</button></div>
   <div class="chk" id="cInj"><i></i><div><b>Pulso do bico</b><small>tap do injetor (GPIO14) · só com o motor ligado</small></div><span class="v" id="cInjv">--</span></div>
 </div>
-<div class="row" style="margin-top:8px"><button class="grow" id="chkReset">Repetir checagem</button><button class="grow" id="chkCopy">Copiar relatório</button></div>
+<div class="row" style="margin-top:8px"><button class="grow" id="chkReset">Repetir checagem</button><button class="grow act" id="chkCopy">Copiar relatório</button></div>
 <div class="st card">
   <h4>Autoteste da escada (fw 3.4+)</h4>
   <div class="mut">A placa mede sozinha TB1.3 e TB1.4 e confere cada chave S1–S7 e cada resistor R1–R6. No modo lento, filme o multímetro em <b>TB1.4 (+) e TB1.2 (−)</b>: o quadro piscando diz o valor esperado em cada etapa.</div>
-  <div class="row" style="margin-top:6px;flex-wrap:wrap"><button class="grow" id="stFast">Autoteste rápido</button><button class="grow" id="stSlow">Lento (filmar multímetro)</button><button class="sm" id="stStop">Parar</button></div>
+  <div class="row" style="margin-top:6px;flex-wrap:wrap"><button class="grow act" id="stFast">Autoteste rápido</button><button class="grow act" id="stSlow">Lento (filmar multímetro)</button><button class="sm act" id="stStop">Parar</button></div>
   <div id="stNow"></div>
   <table class="stt" id="stTab"><thead><tr><th>etapa</th><th>código</th><th>V TB1.3</th><th>V TB1.4</th><th>R medida</th><th>R esperada</th><th></th></tr></thead><tbody></tbody></table>
   <div id="stSum"></div>
@@ -234,7 +242,7 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
   <div class="lab">% de combustível a mais nesta faixa (pelo IAT)</div>
   <div class="pm"><button id="minus">−</button><button id="plus">+</button></div>
   <div class="row" style="margin-top:10px">
-    <button id="follow" class="on grow">Seguir acelerador</button>
+    <button id="follow" class="on grow act">Seguir acelerador</button>
     <select id="stepSel" style="font:inherit;background:#202833;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px">
       <option value="0.2">passo 0,2</option><option value="0.5" selected>passo 0,5</option><option value="1">passo 1,0</option>
     </select>
@@ -245,7 +253,7 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 <div class="mut" style="margin-top:8px">Escada agora: <span id="vLad">--</span>. A central filtra a temperatura devagar: esta curva é o acerto de regime; a retomada fica na outra aba.</div></div>
 <h2>Acerto automático (wideband)</h2>
 <div class="card">
-  <div class="kv"><div>Aprender andando<div class="mut">corrige cada faixa de 15 % para cima até o λ alvo</div></div><button id="autoBtn" class="sm">desligado</button></div>
+  <div class="kv"><div>Aprender andando<div class="mut">corrige cada faixa de 15 % para cima até o λ alvo</div></div><button id="autoBtn" class="sm tog">desligado</button></div>
   <table id="tblN"></table>
   <div class="mut" style="margin-top:6px">A linha "aprendido" é somada ao preset ativo enquanto o automático está ligado. Grave para fixar no preset.</div>
   <div class="row" style="margin-top:8px"><button id="lrnCommit" class="grow on">Gravar no preset</button><button id="lrnReset" class="danger">Zerar aprendizado</button></div>
@@ -259,7 +267,7 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 <!-- ======================= RETOMADA (canal TP) -->
 <section id="tab-tp">
 <div class="card">
-  <div class="kv"><div>Canal TP<div class="mut">só com U6, U7 e S9 montados</div></div><button id="tpen" class="sm">desligado</button></div>
+  <div class="kv"><div>Canal TP<div class="mut">só com U6, U7 e S9 montados</div></div><button id="tpen" class="sm tog">desligado</button></div>
   <div class="kv"><div>Desvio na saída<div class="mut">alvo − o que a central recebe (perto de 0)</div></div><b id="vErr">--</b></div>
 </div>
 <h2>Curva de TP (pontos somados)</h2>
@@ -276,7 +284,7 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 
 <!-- ======================= TRAÇÃO (fase 1: monitor) -->
 <section id="tab-tc">
-<div class="row" style="margin-bottom:8px;justify-content:space-between"><button id="tcBtn" class="grow">Ligar monitor</button><span id="tcSt">desligado</span></div>
+<div class="row" style="margin-bottom:8px;justify-content:space-between"><button id="tcBtn" class="grow act">Ligar monitor</button><span id="tcSt">desligado</span></div>
 <div class="card">
   <div id="tcRpm">-- rpm</div>
   <div id="tcDr">--</div>
@@ -291,9 +299,9 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
   <div class="tcl" id="tcLim"></div>
   <div class="mut" style="margin-top:6px">maior rpm/s visto sem patinar:</div>
   <div class="tcl" id="tcPeak"></div>
-  <div class="row" style="margin-top:8px"><button id="tcAuto" class="grow on">Calcular limites (1,5 × pico)</button><button id="tcPeakClr" class="sm">Zerar picos</button></div>
-  <div class="kv" style="margin-top:6px"><div>Só com acelerador acima de</div><div class="row"><input id="tcTp" type="number" step="5" placeholder="20">%<button id="tcTpSet" class="sm">Aplicar</button></div></div>
-  <div class="kv"><div>e rpm acima de</div><div class="row"><input id="tcRpmMin" type="number" step="100" placeholder="2000"><button id="tcRpmSet" class="sm">Aplicar</button></div></div>
+  <div class="row" style="margin-top:8px"><button id="tcAuto" class="grow on">Calcular limites (1,5 × pico)</button><button id="tcPeakClr" class="sm adj">Zerar picos</button></div>
+  <div class="kv" style="margin-top:6px"><div>Só com acelerador acima de</div><div class="row"><input id="tcTp" type="number" step="5" placeholder="20">%<button id="tcTpSet" class="sm adj">Aplicar</button></div></div>
+  <div class="kv"><div>e rpm acima de</div><div class="row"><input id="tcRpmMin" type="number" step="100" placeholder="2000"><button id="tcRpmSet" class="sm adj">Aplicar</button></div></div>
 </div>
 <h2>Eventos de patinada <span class="mut" id="tcN"></span></h2>
 <div class="card">
@@ -305,7 +313,7 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 
 <!-- ======================= SCANNER -->
 <section id="tab-scan">
-<div class="row" style="margin-bottom:8px"><button id="scanBtn" class="grow">Ligar scanner</button><span class="mut" id="scanSt">parado</span></div>
+<div class="row" style="margin-bottom:8px"><button id="scanBtn" class="grow act">Ligar scanner</button><span class="mut" id="scanSt">parado</span></div>
 <div class="grid4">
   <div class="card"><b id="sRpm">--</b><span>rpm</span></div>
   <div class="card"><b id="sTps">--</b><span>TPS %</span></div>
@@ -321,14 +329,14 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 <h2>Enviar quadro cru</h2>
 <div class="card">
   <input type="text" id="rawIn" placeholder="ex.: 72 05 71 11 (o checksum vai sozinho)">
-  <div class="row" style="margin-top:8px"><button id="rawSend" class="grow">Enviar</button><button id="tblSet" class="grow">Tabelas: <span id="tblTxt">11</span></button></div>
+  <div class="row" style="margin-top:8px"><button id="rawSend" class="grow">Enviar</button><button id="tblSet" class="grow act">Tabelas: <span id="tblTxt">11</span></button></div>
 </div>
 </section>
 
 <!-- ======================= CÓDIGOS (SCS) -->
 <section id="tab-dtc">
 <div class="card">
-  <div class="kv"><div>Jumper SCS (S10)<div class="mut">liga a cavidade C do DLC à A, como o jumper 070MZ</div></div><button id="scsBtn" class="sm">aberto</button></div>
+  <div class="kv"><div>Jumper SCS (S10)<div class="mut">liga a cavidade C do DLC à A, como o jumper 070MZ</div></div><button id="scsBtn" class="sm tog">aberto</button></div>
   <div class="mut">Abre sozinho depois de 2 minutos. Nunca feche com o motor funcionando sem motivo.</div>
 </div>
 <h2>Apagar códigos do ABS (manual 4-37)</h2>
@@ -339,7 +347,7 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 <h2>Sequência de jumper (injeção, quando o manual confirmar)</h2>
 <div class="card">
   <input type="text" id="seqIn" placeholder="ms fechado, aberto, fechado... ex.: 2000 500 3000">
-  <div class="row" style="margin-top:8px"><button id="seqSend" class="grow">Executar sequência</button></div>
+  <div class="row" style="margin-top:8px"><button id="seqSend" class="grow act">Executar sequência</button></div>
 </div>
 </section>
 
@@ -347,27 +355,27 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 <section id="tab-cal">
 <div class="card">
   <div class="kv"><div>5 V da central<div class="mut">manual: 4,75–5,25 V</div></div><b id="vRef">--</b></div>
-  <div class="kv"><div>Multímetro entre O e G</div><div class="row"><input id="vrefIn" type="number" step="0.01" placeholder="5.00"><button id="calVref" class="sm">Calibrar</button></div></div>
+  <div class="kv"><div>Multímetro entre O e G</div><div class="row"><input id="vrefIn" type="number" step="0.01" placeholder="5.00"><button id="calVref" class="sm adj">Calibrar</button></div></div>
   <div class="kv"><div>Sensor IAT<div class="mut">R do NTC · pull-up da central</div></div><b id="vNtc">--</b></div>
-  <div class="kv"><div>Resistores da escada R1–R6<div class="mut">valores montados, em Ω</div></div><div class="row"><input id="ladIn" type="text" style="width:170px" placeholder="22 47 100 220 390 820"><button id="ladSet" class="sm">Aplicar</button></div></div>
-  <div class="kv"><div>Temperatura real do ar (termômetro)</div><div class="row"><input id="iatIn" type="number" step="0.5" placeholder="30"><button id="calIat" class="sm">Calibrar</button></div></div>
+  <div class="kv"><div>Resistores da escada R1–R6<div class="mut">valores montados, em Ω</div></div><div class="row"><input id="ladIn" type="text" style="width:170px" placeholder="22 47 100 220 390 820"><button id="ladSet" class="sm adj">Aplicar</button></div></div>
+  <div class="kv"><div>Temperatura real do ar (termômetro)</div><div class="row"><input id="iatIn" type="number" step="0.5" placeholder="30"><button id="calIat" class="sm adj">Calibrar</button></div></div>
 </div>
 <h2>Firmware</h2>
 <div class="card">
   <div class="kv"><div>Versão no módulo</div><b id="vFw">--</b></div>
-  <div class="row" style="margin:8px 0"><button id="otaBtn" class="grow">Atualizar firmware pelo Wi-Fi</button></div>
+  <div class="row" style="margin:8px 0"><button id="otaBtn" class="grow act">Atualizar firmware pelo Wi-Fi</button></div>
   <div class="mut">Sem cabo USB (fw 3.4+). O módulo desliga o Bluetooth e cria a rede Wi-Fi <b>PB-XR300</b> (senha <b>piggyback</b>). Conecte o celular ou o Mac nessa rede, abra <b>http://192.168.4.1</b>, escolha o arquivo .bin e toque em Gravar. Ele reinicia sozinho em ~20 s; depois reconecte o Bluetooth aqui. Também dá para entrar nesse modo segurando o botão do guidão por 8 s.</div>
 </div>
 <h2>Acelerador</h2>
 <div class="card">
   <div class="kv"><div>Faixa calibrada<div class="mut">razão TP/Vref fechado → aberto</div></div><b id="vCal">--</b></div>
-  <div class="row" style="margin:8px 0"><button id="calLo" class="grow">Capturar FECHADO</button><button id="calHi" class="grow">Capturar ABERTO</button></div>
+  <div class="row" style="margin:8px 0"><button id="calLo" class="grow act">Capturar FECHADO</button><button id="calHi" class="grow act">Capturar ABERTO</button></div>
   <div class="mut">Ignição ligada, motor desligado. Depois toque em Salvar.</div>
 </div>
 <h2>Wideband</h2>
 <div class="card">
   <div class="kv"><div>λ em 0 V / 5 V</div><div class="row"><input id="l0" type="number" step="0.01" value="0.50"><input id="l1" type="number" step="0.01" value="1.50"></div></div>
-  <button id="lamSet" style="width:100%">Aplicar faixa</button>
+  <button class="adj" id="lamSet" style="width:100%">Aplicar faixa</button>
 </div>
 <div class="row" style="margin-top:12px"><button id="clr" class="grow danger">Limpar falha</button><button id="save2" class="grow on">Salvar na memória</button></div>
 <div class="mut" style="margin-top:8px">Firmware: <span id="fw">--</span></div>
