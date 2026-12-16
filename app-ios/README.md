@@ -44,6 +44,10 @@ npm run ios:open            # Xcode → Run (ou Archive, abaixo)
 Para a App Store de verdade é o mesmo Archive, mais a ficha do app (capturas de tela, descrição, política de privacidade) e a revisão da Apple.
 
 ## Problemas comuns
+- Erro "iOS deployment target 14.0, but the range of supported deployment target versions is 15.0…" → no `ios/App/Podfile` troque `platform :ios, '14.0'` por `'15.0'` e, no `post_install`, acrescente um laço que ponha `IPHONEOS_DEPLOYMENT_TARGET = '15.0'` em todos os pods; depois `npx cap sync ios`. No App.xcodeproj, Build Settings → iOS Deployment Target → 15.0.
+- "No Account for Team …" → Xcode → Settings → Accounts → + → Apple ID da conta de desenvolvedor; depois Signing & Capabilities → Team.
+- "Developer Mode disabled" → no iPhone: Ajustes → Privacidade e Segurança → Modo Desenvolvedor → ativar (reinicia).
+- Abra sempre o **App.xcworkspace** (não o App.xcodeproj): só o workspace enxerga os Pods.
 - `pod install` falha → `sudo gem install cocoapods` e repita `npx cap sync ios`; em Mac Apple Silicon às vezes é `arch -x86_64 pod install` dentro de `ios/App`.
 - "Signing for App requires a development team" → passo 1 do Xcode.
 - Lista de Bluetooth vazia → o módulo precisa estar ligado e sem outra conexão ativa (desconecte o Bluefy/Chrome antes).

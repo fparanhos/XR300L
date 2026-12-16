@@ -5,8 +5,7 @@
   "backgroundColor": "#0B0E13",
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#0B0E13",
-    "scheme": "PB-XR300"
+    "backgroundColor": "#0B0E13"
   },
   "plugins": {
     "BluetoothLe": {
