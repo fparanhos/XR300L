@@ -9,10 +9,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>PB-XR300 · app 3.5.0</title>
+<title>Honda 300 · piggyback · app 3.5.1</title>
 <script src="capacitor.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600&display=swap">
 <style>
 /* Painel XR300L — tema esportivo (mesma linguagem do painel digital: grafite, Barlow Condensed, ciano + vermelho) */
 :root{--bg:#0B0E13;--card:#121820;--card2:#161D27;--line:#1F2731;--tx:#ECF0F4;--mut:#8E99A8;--dim:#2C3540;
@@ -42,9 +42,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 a{color:var(--acc)}a:hover{color:var(--acc2)}
 /* ---- cabeçalho de painel */
 #top{justify-content:space-between;align-items:center;gap:10px}
-#brand{font:700 20px/1 var(--cond);letter-spacing:.16em;color:var(--mut);text-transform:uppercase;white-space:nowrap;min-width:0;overflow:hidden}
+#brand{font:600 20px/1 var(--cond);letter-spacing:.1em;color:var(--mut);text-transform:uppercase;white-space:nowrap;min-width:0;overflow:hidden}
 #top>.row{flex-shrink:0}
-#brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--dim);margin-top:4px}
+#brand small{display:block;font-size:9.5px;line-height:1.3;letter-spacing:.12em;color:var(--dim);margin-top:3px;white-space:normal}
 #state{font:700 12px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;padding:9px 10px;border-radius:6px;background:#182029;color:var(--mut);border:1px solid #2A3441;white-space:nowrap}
 #state.ok{background:var(--ok);color:#06210f;border-color:var(--ok);box-shadow:0 0 14px rgba(61,220,132,.4)}
 #state.pass{background:var(--info);color:#04182a;border-color:var(--info)}
@@ -52,26 +52,27 @@ a{color:var(--acc)}a:hover{color:var(--acc2)}
 /* ---- luzes-espia */
 .leds{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0 6px;padding:8px 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .led{display:flex;flex-direction:column;align-items:center;gap:4px;font:500 10px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:2px 0}
-.led svg{width:30px;height:24px;display:block;fill:var(--dim);stroke:var(--dim);transition:fill .2s,filter .2s}
-.led.ok{color:var(--mut)} .led.ok svg{fill:var(--ok);stroke:var(--ok);filter:drop-shadow(0 0 5px rgba(61,220,132,.8))}
-.led.bad{color:var(--red)} .led.bad svg{fill:var(--red);stroke:var(--red);filter:drop-shadow(0 0 6px rgba(255,77,94,.9));animation:pisca .8s steps(1) infinite}
-.led.wait{color:var(--amber)} .led.wait svg{fill:var(--amber);stroke:var(--amber);filter:drop-shadow(0 0 5px rgba(255,176,32,.8))}
-.led.on{color:var(--info)} .led.on svg{fill:var(--info);stroke:var(--info);filter:drop-shadow(0 0 6px rgba(77,163,255,.9))}
+.led svg{width:30px;height:24px;display:block;fill:none;stroke:var(--dim);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s,filter .2s}
+.led svg .dot{fill:var(--dim);stroke:none}
+.led.ok{color:var(--mut)} .led.ok svg{stroke:var(--ok);filter:drop-shadow(0 0 2px rgba(61,220,132,.45))} .led.ok svg .dot{fill:var(--ok)}
+.led.bad{color:var(--red)} .led.bad svg{stroke:var(--red);filter:drop-shadow(0 0 2px rgba(255,77,94,.5));animation:pisca .8s steps(1) infinite} .led.bad svg .dot{fill:var(--red)}
+.led.wait{color:var(--amber)} .led.wait svg{stroke:var(--amber);filter:drop-shadow(0 0 2px rgba(255,176,32,.45))} .led.wait svg .dot{fill:var(--amber)}
+.led.on{color:var(--info)} .led.on svg{stroke:var(--info);filter:drop-shadow(0 0 2px rgba(77,163,255,.5))} .led.on svg .dot{fill:var(--info)}
 /* ---- mostradores em arco */
 .gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .g{position:relative;aspect-ratio:1/1;max-width:100%;min-width:0}
 .g svg{width:100%;height:100%;display:block}
-.g .arcbg{fill:none;stroke:#1F2731;stroke-width:9;stroke-linecap:round}
-.g .arcred{fill:none;stroke:#5A1F26;stroke-width:9;stroke-linecap:round}
-.g .arcv{fill:none;stroke:var(--acc);stroke-width:9;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .35s;filter:drop-shadow(0 0 4px rgba(53,214,196,.6))}
-.g .arcv2{fill:none;stroke:var(--amber);stroke-width:3;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .35s;opacity:.9}
+.g .arcbg{fill:none;stroke:#1F2731;stroke-width:3.5;stroke-linecap:round}
+.g .arcred{fill:none;stroke:#5A1F26;stroke-width:3.5;stroke-linecap:round}
+.g .arcv{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .35s;filter:drop-shadow(0 0 2px rgba(53,214,196,.5))}
+.g .arcv2{fill:none;stroke:var(--amber);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .35s;opacity:.9}
 .g .tick{stroke:#3A4452;stroke-width:1.5}
 .g .num{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);text-align:center}
-.g .num b{display:block;font:700 34px/1 var(--cond);font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--tx)}
+.g .num b{display:block;font:300 40px/1 var(--cond);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--tx)}
 .g .num small{display:block;font:500 9.5px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:5px}
 .g .sub{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:500 10.5px/1 var(--cond);letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;color:var(--mut);font-variant-numeric:tabular-nums}
 .g .sub b{color:var(--amber);font-weight:600}
-@media (max-width:380px){.g .num b{font-size:28px}}
+@media (max-width:380px){.g .num b{font-size:32px}}
 /* ---- seletor de modo e abas */
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .seg2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
@@ -84,8 +85,8 @@ section{display:none} section.on{display:block}
 /* ---- mistura */
 #live{text-align:center}
 #live .lab{color:var(--mut);font:500 12px/1.3 var(--cond);letter-spacing:.1em;text-transform:uppercase}
-#cellName{font:700 22px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
-#cellVal{font:700 64px/1 var(--cond);font-variant-numeric:tabular-nums;color:var(--acc);text-shadow:0 0 18px rgba(53,214,196,.35);margin:4px 0}
+#cellName{font:500 22px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+#cellVal{font:300 72px/1 var(--cond);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--acc);text-shadow:0 0 18px rgba(53,214,196,.35);margin:4px 0}
 .pm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .pm button{font-size:36px;padding:16px 0;border-radius:10px;font-family:var(--sans);font-weight:300}
 select{font:600 14px var(--cond);letter-spacing:.06em;text-transform:uppercase;background:#182029;color:var(--tx);border:1px solid #2A3441;border-radius:8px;padding:12px;min-height:44px}
@@ -95,10 +96,10 @@ td{padding:8px 4px;text-align:center;border-top:1px solid var(--line);font:500 1
 tr.sel td{background:rgba(53,214,196,.12);color:var(--acc)} tr.cur td:first-child{color:var(--ok);font-weight:700}
 .kv{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
 .kv:first-child{border-top:0}
-.kv>b{font:700 20px/1 var(--cond);font-variant-numeric:tabular-nums}
+.kv>b{font:400 22px/1 var(--cond);font-variant-numeric:tabular-nums}
 .step{display:flex;align-items:center;gap:6px}
 .step button{width:46px;padding:10px 0;font-family:var(--sans);font-size:20px}
-.step output{min-width:64px;text-align:center;font:700 20px/1 var(--cond);font-variant-numeric:tabular-nums}
+.step output{min-width:64px;text-align:center;font:400 22px/1 var(--cond);font-variant-numeric:tabular-nums}
 .mut{color:var(--mut);font-size:13px}
 .log{font:12px ui-monospace,Menlo,monospace;color:var(--mut);white-space:pre-wrap;max-height:120px;overflow:auto}
 #nobt{display:none;background:#3a1d1d;border-color:var(--red)}
@@ -106,7 +107,7 @@ input[type=number],input[type=text]{font:500 16px var(--cond);background:#0F141B
 input[type=text]{width:100%}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .grid4 .card{text-align:center;padding:10px 4px}
-.grid4 b{display:block;font:700 24px/1 var(--cond);font-variant-numeric:tabular-nums}
+.grid4 b{display:block;font:300 28px/1 var(--cond);letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .grid4 span{font:500 10px/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:block;margin-top:4px}
 .steps li{margin:6px 0}
 .wiz{font:600 18px/1.3 var(--cond);text-align:center;padding:14px 6px}
@@ -127,8 +128,8 @@ input[type=text]{width:100%}
 .tcl{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-variant-numeric:tabular-nums}
 .tcl input{width:100%;padding:6px 2px;text-align:center;font-size:13px}
 .tcl .h{font:500 11px var(--cond);letter-spacing:.1em;color:var(--mut)}
-#tcDr{font:700 56px/1 var(--cond);font-variant-numeric:tabular-nums;color:var(--info);text-align:center;text-shadow:0 0 16px rgba(77,163,255,.35)}
-#tcRpm{font:600 28px/1.2 var(--cond);text-align:center;font-variant-numeric:tabular-nums}
+#tcDr{font:300 64px/1 var(--cond);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--info);text-align:center;text-shadow:0 0 16px rgba(77,163,255,.35)}
+#tcRpm{font:400 30px/1.2 var(--cond);text-align:center;font-variant-numeric:tabular-nums}
 /* ---- autoteste */
 .st{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
 #stNow{font:600 17px/1.3 var(--cond);padding:10px;border-radius:8px;background:#1b2130;margin:6px 0;display:none}
@@ -147,19 +148,19 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 <body>
 
 <div class="row" id="top">
-  <div id="brand">XR 300L<small>piggyback · PB‑XR300</small></div>
+  <div id="brand">Honda 300<small>piggyback · Tornado · Sahara · CBX</small></div>
   <div class="row"><span id="state">DESCONECTADO</span><button id="btnConn" class="on sm">Conectar</button></div>
 </div>
 <div class="card" id="nobt" style="margin-top:10px">Este navegador não tem Bluetooth Web. No iPhone, abra esta página no app <b>Bluefy</b>; no Android, use o Chrome.</div>
 
 <div class="leds" id="leds">
-  <div class="led" id="led12"><svg viewBox="0 0 32 24" aria-hidden="true"><rect x="2" y="6" width="28" height="16" rx="2"></rect><rect x="7" y="2" width="6" height="4"></rect><rect x="19" y="2" width="6" height="4"></rect></svg>12 V</div>
-  <div class="led" id="led5"><svg viewBox="0 0 32 24" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round"><path d="M9 2v6M23 2v6M5 8h22v4a11 11 0 0 1-22 0zM16 19v4"></path></svg>5 V</div>
-  <div class="led" id="ledIat"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M13 3a3 3 0 0 1 6 0v10.5a5 5 0 1 1-6 0zM15 6v9.3a2.5 2.5 0 1 0 2 0V6z"></path><rect x="22" y="4" width="7" height="2" rx="1"></rect><rect x="22" y="9" width="5" height="2" rx="1"></rect></svg>IAT</div>
-  <div class="led" id="ledTp"><svg viewBox="0 0 32 24" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round"><path d="M3 20A14 14 0 0 1 29 20"></path><path d="M16 20L23 9"></path><circle cx="16" cy="20" r="2.5" fill="currentColor"></circle></svg>TP</div>
-  <div class="led" id="ledK"><svg viewBox="0 0 32 24" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l3-7 5 14 3-7h7"></path></svg>K‑line</div>
-  <div class="led" id="ledInj"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M11 2h10v5h-2v6l-3 9-3-9V7h-2z"></path></svg>bico</div>
-  <div class="led" id="ledScs"><svg viewBox="0 0 32 24" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round"><path d="M4 12h7M21 12h7"></path><path d="M11 12l9-6"></path><circle cx="11" cy="12" r="2" fill="currentColor"></circle><circle cx="21" cy="12" r="2" fill="currentColor"></circle></svg>SCS</div>
+  <div class="led" id="led12"><svg viewBox="0 0 32 24" aria-hidden="true"><rect x="2.5" y="7" width="27" height="14" rx="2"></rect><path d="M8 4v3M24 4v3M7 14h5M9.5 11.5v5M20 14h5"></path></svg>12 V</div>
+  <div class="led" id="led5"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M10 2.5v6M22 2.5v6M5.5 8.5h21v3.5a10.5 10.5 0 0 1-21 0zM16 22v-4"></path></svg>5 V</div>
+  <div class="led" id="ledIat"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M13 4a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0z"></path><path d="M16 9v8"></path><circle class="dot" cx="16" cy="17.5" r="2"></circle><path d="M22.5 5.5h6M22.5 10h4"></path></svg>IAT</div>
+  <div class="led" id="ledTp"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 20A14 14 0 0 1 29 20"></path><path d="M16 20L23 9"></path><circle class="dot" cx="16" cy="20" r="2"></circle></svg>TP</div>
+  <div class="led" id="ledK"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 12h6l3-7 5 14 3-7h8"></path></svg>K‑line</div>
+  <div class="led" id="ledInj"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M11 2.5h10v5h-2v6l-3 8.5-3-8.5v-6h-2z"></path><path d="M13 7.5h6"></path></svg>bico</div>
+  <div class="led" id="ledScs"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 12h6M23 12h6"></path><path d="M11 12l9-6"></path><circle class="dot" cx="11" cy="12" r="1.8"></circle><circle class="dot" cx="21" cy="12" r="1.8"></circle></svg>SCS</div>
 </div>
 
 <div class="gauges">
@@ -676,7 +677,7 @@ $('chkReset').onclick=()=>{CK.tpMax=0;CK.tpSeen=false;CK.btnPreset=null;CK.btnOk
 setInterval(renderCheck,700);
 function relatorio(){
   const L=[]; const d=new Date();
-  L.push('RELATORIO PIGGYBACK '+d.toLocaleString('pt-BR')+' · app 3.5.0 · fw '+(S.fw||'?'));
+  L.push('RELATORIO PIGGYBACK '+d.toLocaleString('pt-BR')+' · app 3.5.1 · fw '+(S.fw||'?'));
   L.push('conectado: '+S.conn+' · modo '+['OFF','PASSAGEM','ATIVO'][S.mode]+' · preset '+(S.preset+1)+' · falha '+S.fault+' · st '+S.st+' · tpen '+S.tpen);
   L.push('ar real '+S.tair.toFixed(1)+' C · central ve '+S.tseen.toFixed(1)+' C · comb a mais '+S.pct.toFixed(2)+' % · rNtc '+S.rntc.toFixed(0)+' ohm · rPull '+S.rpu.toFixed(0)+' ohm');
   L.push('escada: passo '+S.code+' = '+S.rlad.toFixed(0)+' ohm · celula '+S.cell);

@@ -1,6 +1,6 @@
 {
-  "name": "Piggyback XR300L",
-  "short_name": "PB-XR300",
+  "name": "Piggyback Honda 300",
+  "short_name": "Honda 300",
   "description": "Painel do piggyback da Honda XR300L Tornado: mistura pelo IAT, retomada, tração, scanner K-line e checagem.",
   "start_url": "./",
   "scope": "./",
