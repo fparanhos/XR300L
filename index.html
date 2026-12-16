@@ -47,7 +47,7 @@ button.tog.on{border-style:solid;background:rgba(53,214,196,.18);color:var(--acc
 button.danger{border-color:rgba(229,57,53,.8);color:var(--red);background:#141B23 repeating-linear-gradient(135deg,rgba(229,57,53,.14) 0 2px,transparent 2px 8px)}
 button.sm{padding:8px 10px;font-size:13px;min-height:36px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.grow{flex:1}
+.grow{flex:1 1 0;min-width:0}
 a{color:var(--acc)}a:hover{color:var(--acc2)}
 /* ---- cabeçalho de painel */
 #top{justify-content:space-between;align-items:center;gap:10px}
@@ -231,7 +231,7 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 <div class="st card">
   <h4>Autoteste da escada (fw 3.4+)</h4>
   <div class="mut">A placa mede sozinha TB1.3 e TB1.4 e confere cada chave S1–S7 e cada resistor R1–R6. No modo lento, filme o multímetro em <b>TB1.4 (+) e TB1.2 (−)</b>: o quadro piscando diz o valor esperado em cada etapa.</div>
-  <div class="row" style="margin-top:6px;flex-wrap:wrap"><button class="grow act" id="stFast">Autoteste rápido</button><button class="grow act" id="stSlow">Lento (filmar multímetro)</button><button class="sm act" id="stStop">Parar</button></div>
+  <div class="row" style="margin-top:6px;flex-wrap:wrap"><button class="grow act" id="stFast">Autoteste rápido</button><button class="grow act" id="stSlow">Lento (filmar multímetro)</button><button class="sm act grow" id="stStop">Parar</button></div>
   <div id="stNow"></div>
   <table class="stt" id="stTab"><thead><tr><th>etapa</th><th>código</th><th>V TB1.3</th><th>V TB1.4</th><th>R medida</th><th>R esperada</th><th></th></tr></thead><tbody></tbody></table>
   <div id="stSum"></div>
@@ -262,12 +262,12 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
   <div class="kv"><div>Aprender andando<div class="mut">corrige cada faixa de 15 % para cima até o λ alvo</div></div><button id="autoBtn" class="sm tog">desligado</button></div>
   <table id="tblN"></table>
   <div class="mut" style="margin-top:6px">A linha "aprendido" é somada ao preset ativo enquanto o automático está ligado. Grave para fixar no preset.</div>
-  <div class="row" style="margin-top:8px"><button id="lrnCommit" class="grow on">Gravar no preset</button><button id="lrnReset" class="danger">Zerar aprendizado</button></div>
+  <div class="row" style="margin-top:8px"><button id="lrnCommit" class="grow on">Gravar no preset</button><button id="lrnReset" class="danger grow">Zerar aprendizado</button></div>
 </div>
 <h2>Presets</h2>
 <div class="seg"><button data-pre="0">1</button><button data-pre="1">2</button><button data-pre="2">3</button></div>
 <div class="mut" style="margin:6px 2px">1 = original · 2 = escape livre + filtro · 3 = livre. <a href="#" id="defaults">Recarregar os padrões</a></div>
-<div class="row" style="margin-top:8px"><button id="save" class="on grow">Salvar na memória</button><button id="zero" class="danger">Zerar</button></div>
+<div class="row" style="margin-top:8px"><button id="save" class="on grow">Salvar na memória</button><button id="zero" class="danger grow">Zerar</button></div>
 </section>
 
 <!-- ======================= RETOMADA (canal TP) -->
@@ -305,14 +305,14 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
   <div class="tcl" id="tcLim"></div>
   <div class="mut" style="margin-top:6px">maior rpm/s visto sem patinar:</div>
   <div class="tcl" id="tcPeak"></div>
-  <div class="row" style="margin-top:8px"><button id="tcAuto" class="grow on">Calcular limites (1,5 × pico)</button><button id="tcPeakClr" class="sm adj">Zerar picos</button></div>
+  <div class="row" style="margin-top:8px"><button id="tcAuto" class="grow on">Calcular limites (1,5 × pico)</button><button id="tcPeakClr" class="sm adj grow">Zerar picos</button></div>
   <div class="kv" style="margin-top:6px"><div>Só com acelerador acima de</div><div class="row"><input id="tcTp" type="number" step="5" placeholder="20">%<button id="tcTpSet" class="sm adj">Aplicar</button></div></div>
   <div class="kv"><div>e rpm acima de</div><div class="row"><input id="tcRpmMin" type="number" step="100" placeholder="2000"><button id="tcRpmSet" class="sm adj">Aplicar</button></div></div>
 </div>
 <h2>Eventos de patinada <span class="mut" id="tcN"></span></h2>
 <div class="card">
   <table id="tcTbl"></table>
-  <div class="row" style="margin-top:8px"><button id="tcLog" class="grow">Carregar eventos</button><button id="tcClr" class="danger">Apagar</button><button id="tcSave" class="on">Salvar</button></div>
+  <div class="row" style="margin-top:8px"><button id="tcLog" class="grow">Carregar eventos</button><button id="tcClr" class="danger grow">Apagar</button><button id="tcSave" class="on grow">Salvar</button></div>
   <div class="mut" style="margin-top:8px">Fase 1: o módulo só detecta e grava; o corte de combustível entra na rev 3.3. Como calibrar: zere os picos, faça 2–3 arrancadas fortes no asfalto seco em cada marcha (sem patinar), toque em "Calcular limites" e salve.</div>
 </div>
 </section>
@@ -348,7 +348,7 @@ table.stt tr.ok td{color:var(--ok)} table.stt tr.bad td{color:var(--red)}
 <h2>Apagar códigos do ABS (manual 4-37)</h2>
 <div class="card">
   <div class="wiz" id="wizTxt">Chave ligada, moto parada. Toque em Iniciar.</div>
-  <div class="row"><button id="wizNext" class="on grow">Iniciar</button><button id="wizStop" class="danger">Cancelar</button></div>
+  <div class="row"><button id="wizNext" class="on grow">Iniciar</button><button id="wizStop" class="danger grow">Cancelar</button></div>
 </div>
 <h2>Sequência de jumper (injeção, quando o manual confirmar)</h2>
 <div class="card">
