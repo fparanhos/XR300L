@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual Piggyback 300</title>
+<meta name="claude:search" content="Manual do usuário do Piggyback 300, módulo de injeção com app para Honda 300 (Tornado, Sahara, CBX, CRF). Guia ilustrado de instalação em 40 minutos para quem não é mecânico, mapa de cores dos fios, checagem no app, modos, presets, acerto de mistura, canal de retomada, scanner K-line, atualização por Wi-Fi, fail-safe, problemas e soluções, especificações. Visual vermelho Honda e grafite.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* layout: hero vermelho com faixa diagonal (folder), índice em chips, seções numeradas com cartões de passo e diagramas SVG; leitura no celular ao lado da moto */
+:root{--red:#cc0000;--red2:#8f0000;--ink:#15181c;--ink2:#2a3038;--mut:#5b6572;--line:#d9dde2;--bg:#f6f6f4;--card:#ffffff;--ok:#1f9d55;--warn:#ffb020;--fd:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;--fb:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eceef0;--ink2:#c9d0d8;--mut:#9aa3ad;--line:#2f3640;--bg:#0f1114;--card:#1a1e23;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#eceef0;--ink2:#c9d0d8;--mut:#9aa3ad;--line:#2f3640;--bg:#0f1114;--card:#1a1e23;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.d{font-family:var(--fd);text-transform:uppercase;letter-spacing:.01em;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,6vw,52px);font-weight:500}h3{font-size:24px;font-weight:500;margin:26px 0 10px}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:40px;border-top:1px solid var(--line)}
+.kick{font-family:var(--fd);font-weight:500;letter-spacing:.22em;color:var(--red);font-size:14px;text-transform:uppercase}
+.num{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 8px;background:var(--red);color:#fff;font-family:var(--fd);font-weight:500;font-size:22px;border-radius:7px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--fd);text-transform:uppercase;letter-spacing:.08em;font-size:14px;color:var(--mut);font-weight:500}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+p{margin:8px 0}a{color:var(--red)}strong{font-weight:500}
+.up{margin:26px 0 0;font-size:13px}.up a{text-decoration:none;font-family:var(--fd);text-transform:uppercase;letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<style>
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden;padding-block:44px 40px}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:48%;height:220%;background:rgba(255,255,255,.14);transform:rotate(22deg)}
+.hero::after{content:"";position:absolute;left:-20%;bottom:-70%;width:60%;height:160%;background:rgba(255,255,255,.08);transform:rotate(22deg)}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(54px,12vw,112px);font-weight:500;line-height:.9}
+.hero .sub{font-size:18px;max-width:560px;margin-top:14px;opacity:.95}
+.hero .big{position:absolute;right:0;top:-10px;font-family:var(--fd);font-weight:500;font-style:italic;font-size:clamp(90px,22vw,210px);line-height:1;opacity:.22;pointer-events:none}
+.pill{display:inline-block;background:#fff;color:var(--red);font-family:var(--fd);font-weight:500;letter-spacing:.08em;padding:4px 12px;border-radius:999px;font-size:16px;margin-top:18px}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="big">300</div>
+  <div class="kick" style="color:#fff;opacity:.9">Piggyback 300 · Manual do usuário</div>
+  <h1>Instale você<br>mesmo.</h1>
+  <p class="sub">Módulo de injeção com app para Honda 300 — Tornado, Sahara, CBX e CRF. Dois fios cortados, quatro emendas, 40 minutos. Este manual foi escrito para quem nunca abriu um chicote.</p>
+  <span class="pill">FIRMWARE 3.4 · APP HONDA 300</span>
+</div></header>
+
+<!-- ÍNDICE -->
+<style>
+.toc{position:sticky;top:0;z-index:5;background:var(--ink);padding:10px 0}
+.toc .wrap{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.toc .wrap::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;scroll-snap-align:start;color:#fff;text-decoration:none;font-family:var(--fd);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:15px;padding:6px 12px;border:1px solid #3a4149;border-radius:999px;white-space:nowrap}
+.toc a:hover,.toc a:focus-visible{background:var(--red);border-color:var(--red);outline:none}
+</style>
+<nav class="toc" id="indice" aria-label="Índice"><div class="wrap">
+  <a href="#caixa">1 Na caixa</a><a href="#seguranca">2 Segurança</a><a href="#instalacao">3 Instalação</a><a href="#fios">Mapa de fios</a><a href="#app">4 App</a><a href="#primeira">5 Primeira ligação</a><a href="#uso">6 Dia a dia</a><a href="#mistura">7 Mistura</a><a href="#retomada">8 Retomada</a><a href="#scanner">9 Scanner</a><a href="#wifi">10 Atualização</a><a href="#failsafe">11 Fail-safe</a><a href="#problemas">12 Problemas</a><a href="#specs">13 Especificações</a>
+</div></nav>
+
+<!-- 1 NA CAIXA -->
+<style>
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card h4{font-family:var(--fd);text-transform:uppercase;font-size:20px;margin:8px 0 4px;letter-spacing:.02em;font-weight:500}
+.card p{color:var(--mut);font-size:14.5px;margin:0}
+.ico{width:100%;height:84px;display:block}
+.how{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin-top:18px;text-align:center}
+.how .b{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 8px;font-family:var(--fd);text-transform:uppercase;font-weight:500;font-size:18px;min-width:0}
+.how .b small{display:block;font:13px/1.3 var(--fb);text-transform:none;color:var(--mut);font-weight:400;margin-top:4px}
+.how .b.red{background:var(--red);color:#fff;border-color:var(--red)}.how .b.red small{color:#ffd9d9}
+.how .ar{color:var(--red);font-size:26px}
+@media (max-width:560px){.how{grid-template-columns:1fr}.how .ar{transform:rotate(90deg)}}
+</style>
+<section id="caixa"><div class="wrap">
+  <div class="kick">1 · Bem-vindo</div>
+  <h2>O que é e o que vem na caixa</h2>
+  <p>A central de fábrica calibra a mistura pobre por causa da emissão. O Piggyback 300 lê o sensor de temperatura do ar (IAT) e o acelerador (TP) e apresenta à central uma leitura um pouco diferente, calculada pelo seu mapa. A central injeta mais como se o ar estivesse mais frio. Ela continua no comando: luz de injeção, proteções e marcha lenta seguem originais, e você volta ao original em 5 minutos.</p>
+  <div class="how">
+    <div class="b">Sensores<small>IAT e TPS da moto</small></div><div class="ar">→</div>
+    <div class="b red">Piggyback 300<small>corrige pelo mapa · Bluetooth</small></div><div class="ar">→</div>
+    <div class="b">Central (ECU)<small>injeta como se o ar fosse mais frio</small></div>
+  </div>
+  <div class="grid">
+    <div class="card"><svg class="ico" viewBox="0 0 200 84"><rect x="60" y="10" width="80" height="64" rx="12" fill="#15181c"/><rect x="72" y="22" width="56" height="40" rx="8" fill="none" stroke="#3a4149" stroke-width="2"/><circle cx="80" cy="56" r="4" fill="#4cbf6a"/><rect x="104" y="50" width="20" height="10" rx="3" fill="#cc0000"/><text x="100" y="40" text-anchor="middle" font-family="Barlow Condensed" font-weight="500" font-size="12" fill="#fff">HONDA 300</text><rect x="140" y="36" width="24" height="12" rx="3" fill="#2a3038"/></svg><h4>Módulo</h4><p>Caixa selada IP65, LED de status, rabicho com dois plugs JST JWPF à prova d'água.</p></div>
+    <div class="card"><svg class="ico" viewBox="0 0 200 84"><rect x="30" y="34" width="40" height="18" rx="4" fill="#cfd4da"/><g stroke-width="4" fill="none"><path d="M70 43 Q110 43 130 30" stroke="#ff8a00"/><path d="M70 43 Q110 43 130 36" stroke="#1f9d55"/><path d="M70 43 Q110 43 130 42" stroke="#fff" /><path d="M70 43 Q110 43 130 48" stroke="#3b82f6"/><path d="M70 43 Q110 43 130 54" stroke="#ffd400"/></g><path d="M70 43 Q110 43 130 42" stroke="#9aa3ad" stroke-width="1" stroke-dasharray="3 3" fill="none"/></svg><h4>Chicote dos sensores</h4><p>8 fios identificados por cor: 5 V, terra, IAT, TPS e bico.</p></div>
+    <div class="card"><svg class="ico" viewBox="0 0 200 84"><rect x="30" y="34" width="40" height="18" rx="4" fill="#cfd4da"/><path d="M70 40 Q100 30 125 30" stroke="#cc0000" stroke-width="4" fill="none"/><rect x="118" y="22" width="26" height="16" rx="4" fill="#15181c"/><rect x="128" y="25" width="6" height="10" fill="#ffb020"/><path d="M70 46 Q100 56 140 60" stroke="#15181c" stroke-width="4" fill="none"/><circle cx="150" cy="60" r="8" fill="none" stroke="#9aa3ad" stroke-width="4"/><path d="M70 43 Q110 43 150 42" stroke="#9aa3ad" stroke-width="4" fill="none"/><circle cx="160" cy="42" r="7" fill="#15181c" stroke="#cc0000" stroke-width="3"/></svg><h4>Chicote da moto</h4><p>+12 V com porta-fusível 1 A, argola de terra (olhal), botão IP67 para o guidão, wideband e pinos do DLC.</p></div>
+    <div class="card"><svg class="ico" viewBox="0 0 200 84"><rect x="50" y="18" width="100" height="56" rx="6" fill="#fff" stroke="#d9dde2"/><rect x="50" y="18" width="100" height="16" rx="6" fill="#cc0000"/><text x="58" y="30" font-family="Barlow Condensed" font-weight="500" font-size="10" fill="#fff">GUIA RÁPIDO</text><rect x="58" y="42" width="50" height="4" rx="2" fill="#cfd4da"/><rect x="58" y="50" width="40" height="4" rx="2" fill="#cfd4da"/><rect x="118" y="42" width="24" height="24" rx="3" fill="#15181c"/></svg><h4>Guia rápido, abraçadeiras e etiquetas</h4><p>Resumo da instalação com QR do app; fixação do módulo e dos chicotes.</p></div>
+  </div>
+  <h3>Compatibilidade</h3>
+  <p>Motor Honda 300 com injeção eletrônica e DLC de 4 vias: XR300L Tornado, Sahara 300, CBX 300 e CRF 300. Versões carburadas não são compatíveis. Em dúvida, mande ano e modelo pelo suporte antes de instalar.</p>
+<p class="up"><a href="#indice">↑ Índice</a></p></div></section>
+
+<!-- 2 SEGURANÇA -->
+<style>
+.warn{display:grid;gap:10px;margin-top:16px}
+.w{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--warn);border-radius:10px;padding:12px 14px}
+.w.red{border-left-color:var(--red)}
+.w b{font-family:var(--fd);text-transform:uppercase;font-size:19px;display:block;letter-spacing:.02em;font-weight:500}
+.w span{font-size:14.5px;color:var(--ink2)}
+.w svg{width:28px;height:28px;margin-top:2px}
+</style>
+<section id="seguranca"><div class="wrap">
+  <div class="kick">2 · Antes de começar</div>
+  <h2>Segurança</h2>
+  <div class="warn">
+    <div class="w red"><svg viewBox="0 0 24 24"><path d="M12 2 1 21h22Z" fill="#cc0000"/><rect x="11" y="9" width="2" height="6" fill="#fff"/><rect x="11" y="16.5" width="2" height="2" fill="#fff"/></svg><div><b>Polaridade dos 5 V é o único erro que queima o módulo</b><span>Laranja = 5 V da central, verde = terra dos sensores. Antes de encaixar o plug dos sensores, meça com o multímetro: +5 V com a vermelha no laranja e a preta no verde, chave ligada.</span></div></div>
+    <div class="w"><svg viewBox="0 0 24 24"><path d="M12 2 1 21h22Z" fill="#ffb020"/><rect x="11" y="9" width="2" height="6" fill="#15181c"/><rect x="11" y="16.5" width="2" height="2" fill="#15181c"/></svg><div><b>Bateria desconectada durante a instalação</b><span>Chave desligada e polo negativo solto. Religue só no passo de conferência.</span></div></div>
+    <div class="w"><svg viewBox="0 0 24 24"><path d="M12 2 1 21h22Z" fill="#ffb020"/><rect x="11" y="9" width="2" height="6" fill="#15181c"/><rect x="11" y="16.5" width="2" height="2" fill="#15181c"/></svg><div><b>12 V pós-chave, com fusível de 1 A</b><span>Nunca em 12 V permanente: a bateria descarrega em dias. O fusível fica o mais perto possível da origem.</span></div></div>
+    <div class="w"><svg viewBox="0 0 24 24"><path d="M12 2 1 21h22Z" fill="#ffb020"/><rect x="11" y="9" width="2" height="6" fill="#15181c"/><rect x="11" y="16.5" width="2" height="2" fill="#15181c"/></svg><div><b>Primeira partida sempre em bypass</b><span>O módulo sai de fábrica em OFF (fio passando direto). Só ative com o motor quente e a moto parada. Luz de injeção acesa: OFF, chave desligada, leia o código no app (seção 9).</span></div></div>
+    <div class="w"><svg viewBox="0 0 24 24"><path d="M12 2 1 21h22Z" fill="#ffb020"/><rect x="11" y="9" width="2" height="6" fill="#15181c"/><rect x="11" y="16.5" width="2" height="2" fill="#15181c"/></svg><div><b>Ajuste com medição</b><span>Rico demais suja vela e catalisador; pobre demais aquece o motor. Use os mapas prontos ou uma wideband; sem medição não passe de +6 % por faixa. Mapas prontos feitos com gasolina comum.</span></div></div>
+    <div class="w"><svg viewBox="0 0 24 24"><path d="M12 2 1 21h22Z" fill="#ffb020"/><rect x="11" y="9" width="2" height="6" fill="#15181c"/><rect x="11" y="16.5" width="2" height="2" fill="#15181c"/></svg><div><b>Legislação e garantia da moto</b><span>Produto não homologado para vias públicas em todas as jurisdições; o uso pode afetar a garantia da motocicleta. Módulo longe do escapamento (máx. 85 °C) e fora do jato de lavagem a pressão.</span></div></div>
+  </div>
+<p class="up"><a href="#indice">↑ Índice</a></p></div></section>
+
+<!-- 3 INSTALAÇÃO -->
+<style>
+.steps{display:grid;gap:14px;margin-top:18px}
+.st{display:grid;grid-template-columns:48px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.st h4{font-family:var(--fd);text-transform:uppercase;font-size:22px;margin:4px 0 6px;letter-spacing:.02em;font-weight:500}
+.st p{font-size:15px;margin:4px 0;color:var(--ink2)}
+.st figure{margin:12px 0 0;background:var(--bg);border-radius:8px;padding:10px;overflow:hidden}
+.st svg{width:100%;height:auto;display:block;max-height:150px}
+.st figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;border:1px solid rgba(0,0,0,.25);margin-right:3px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tools span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.time{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-family:var(--fd);font-weight:500;font-size:18px;letter-spacing:.04em;margin-top:12px}
+@media (max-width:480px){.st{grid-template-columns:1fr}.st .num{width:max-content}}
+</style>
+<section id="instalacao"><div class="wrap">
+  <div class="kick">3 · Mãos à obra</div>
+  <h2>Instalação em 40 minutos</h2>
+  <p>Dois fios cortados (W do IAT e Bl do TPS), quatro derivações, o resto é plug. Quem já trocou uma vela faz sozinho. Se preferir, qualquer oficina de injeção instala em meia hora com este manual.</p>
+  <span class="time">⏱ 40 MIN · DIFICULDADE 2 / 5</span>
+  <div class="tools"><span>chaves do banco e da lateral</span><span>alicate de corte e descascar</span><span>ferro de solda + estanho (ou terminais de emenda)</span><span>isqueiro ou soprador p/ termo-retrátil</span><span>multímetro</span><span>abraçadeiras</span></div>
+
+  <div class="steps">
+    <div class="st"><span class="num">1</span><div><h4>Desligue a chave e solte o negativo da bateria</h4><p>Tire o banco e a lateral esquerda. Localize o DLC (plugue de diagnóstico vermelho de 4 vias, perto da bateria) e a central.</p></div></div>
+
+    <div class="st"><span class="num">2</span><div><h4>Fixe o módulo e passe os chicotes</h4><p>Sob o banco, perto da bateria, com fita VHB e duas abraçadeiras. Rabicho saindo para baixo, longe do escapamento. Passe o chicote dos sensores até a caixa do filtro e o corpo de aceleração; o da moto até o DLC e o guidão. Deixe folga para o guidão virar.</p></div></div>
+
+    <div class="st"><span class="num">3</span><div><h4>IAT — corte e emenda do fio W</h4><p>O sensor de temperatura do ar fica na caixa do filtro. Corte o fio de sinal (W) a 15 cm do conector. <span class="sw" style="background:#fff"></span><strong>Branco</strong> na ponta que vai ao sensor; <span class="sw" style="background:linear-gradient(135deg,#fff 50%,#15181c 50%)"></span><strong>branco/preto</strong> na ponta que vai à central. Solde e isole com termo-retrátil.</p>
+      <figure><svg viewBox="0 0 640 150"><rect x="20" y="55" width="90" height="40" rx="8" fill="#cfd4da"/><text x="65" y="80" text-anchor="middle" font-family="Inter" font-size="12" fill="#15181c">sensor IAT</text><rect x="530" y="45" width="90" height="60" rx="8" fill="#15181c"/><text x="575" y="80" text-anchor="middle" font-family="Inter" font-size="12" fill="#fff">central</text><path d="M110 75 H270" stroke="#9aa3ad" stroke-width="6"/><path d="M370 75 H530" stroke="#9aa3ad" stroke-width="6"/><path d="M300 60 l40 30 M340 60 l-40 30" stroke="#cc0000" stroke-width="4" stroke-linecap="round"/><text x="320" y="48" text-anchor="middle" font-family="Barlow Condensed" font-weight="500" font-size="16" fill="#cc0000">CORTE AQUI</text><path d="M270 75 C 230 110, 230 130, 320 130" stroke="#9aa3ad" stroke-width="8" fill="none"/><path d="M270 75 C 230 110, 230 130, 320 130" stroke="#fff" stroke-width="5" fill="none"/><path d="M370 75 C 410 110, 410 130, 320 130" stroke="#15181c" stroke-width="5" fill="none" stroke-dasharray="10 6"/><rect x="290" y="120" width="60" height="20" rx="6" fill="#cc0000"/><text x="320" y="134" text-anchor="middle" font-family="Barlow Condensed" font-weight="500" font-size="12" fill="#fff">MÓDULO</text><text x="170" y="105" text-anchor="middle" font-family="Inter" font-size="11" fill="#5b6572">branco → lado sensor</text><text x="475" y="105" text-anchor="middle" font-family="Inter" font-size="11" fill="#5b6572">branco/preto → lado central</text></svg><figcaption>O módulo entra no meio do fio W. A faixa preta no fio indica sempre o lado da central.</figcaption></figure></div></div>
+
+    <div class="st"><span class="num">4</span><div><h4>TPS — corte e emenda do fio Bl</h4><p>No corpo de aceleração, o sensor do acelerador tem três fios: 5 V, sinal e terra. Corte só o de <strong>sinal</strong> a 15 cm do conector. <span class="sw" style="background:#3b82f6"></span><strong>Azul</strong> na ponta do sensor; <span class="sw" style="background:linear-gradient(135deg,#3b82f6 50%,#15181c 50%)"></span><strong>azul/preto</strong> na ponta da central. Mesma lógica do passo 3.</p>
+      <figure><svg viewBox="0 0 640 120"><rect x="20" y="20" width="110" height="80" rx="10" fill="#cfd4da"/><text x="75" y="64" text-anchor="middle" font-family="Inter" font-size="12" fill="#15181c">conector TPS</text><path d="M130 40 H600" stroke="#ffb020" stroke-width="6"/><path d="M130 60 H600" stroke="#3b82f6" stroke-width="6"/><path d="M130 80 H600" stroke="#1f9d55" stroke-width="6"/><text x="610" y="44" font-family="Inter" font-size="11" fill="#5b6572" text-anchor="end" dx="-10" dy="-12">5 V → derive o LARANJA (passo 5)</text><text x="610" y="64" font-family="Inter" font-size="11" fill="#5b6572" text-anchor="end" dx="-10" dy="-12">sinal → CORTE: azul / azul-preto</text><text x="610" y="84" font-family="Inter" font-size="11" fill="#5b6572" text-anchor="end" dx="-10" dy="-12">terra → derive o VERDE (passo 5)</text><path d="M350 48 l20 24 M370 48 l-20 24" stroke="#cc0000" stroke-width="4" stroke-linecap="round"/></svg><figcaption>As cores dos fios Honda variam por ano; identifique pela posição no conector e confirme 5 V e 0 V com o multímetro.</figcaption></figure></div></div>
+
+    <div class="st"><span class="num">5</span><div><h4>5 V e terra — derivação sem cortar</h4><p>Descasque 1 cm do fio de 5 V do TPS sem cortá-lo, enrole o <span class="sw" style="background:#ff8a00"></span><strong>laranja</strong>, solde e isole. Faça o mesmo com o <span class="sw" style="background:#1f9d55"></span><strong>verde</strong> no terra do TPS. <strong>Confira a polaridade com o multímetro antes de fechar</strong> (seção 2).</p></div></div>
+
+    <div class="st"><span class="num">6</span><div><h4>Bico injetor — derivação para leitura de giro</h4><p><span class="sw" style="background:#ffd400"></span><strong>Amarelo</strong> no fio +12 V do bico; <span class="sw" style="background:linear-gradient(135deg,#ffd400 50%,#15181c 50%)"></span><strong>amarelo/preto</strong> no fio de comando. O módulo só escuta o pulso para saber o giro; não altera o bico.</p></div></div>
+
+    <div class="st"><span class="num">7</span><div><h4>Alimentação — terra e +12 V pós-chave</h4><p>O fio <span class="sw" style="background:#15181c"></span><strong>preto</strong> termina numa argola de metal (o <strong>olhal</strong>): prenda-a embaixo de um parafuso do chassi ou no negativo da bateria, com a superfície limpa, sem tinta. Fio <span class="sw" style="background:#cc0000"></span><strong>vermelho</strong> com o porta-fusível num +12 V <strong>pós-chave</strong>. O fio de alimentação do DLC serve: meça 0 V com a chave desligada e 12 V ligada. Se der 12 V com a chave desligada é permanente — use um derivador de fusível num circuito pós-chave.</p></div></div>
+
+    <div class="st"><span class="num">8</span><div><h4>DLC — pinos K e SCS</h4><p>Insira o <span class="sw" style="background:#7a4a1e"></span><strong>marrom</strong> (K-line) na cavidade K e o <span class="sw" style="background:#ff6fae"></span><strong>rosa</strong> (SCS) na cavidade C do plugue de diagnóstico. Sem eles o scanner e o jumper de serviço do app não funcionam; o resto do módulo sim.</p>
+      <figure><svg viewBox="0 0 640 130"><rect x="200" y="20" width="240" height="90" rx="12" fill="#cc0000"/><rect x="215" y="35" width="210" height="60" rx="8" fill="#8f0000"/><g font-family="Barlow Condensed" font-weight="500" font-size="20" fill="#fff" text-anchor="middle"><rect x="230" y="45" width="40" height="40" rx="6" fill="#15181c"/><text x="250" y="72">A</text><rect x="280" y="45" width="40" height="40" rx="6" fill="#15181c"/><text x="300" y="72">B</text><rect x="330" y="45" width="40" height="40" rx="6" fill="#ff6fae"/><text x="350" y="72" fill="#15181c">C</text><rect x="380" y="45" width="40" height="40" rx="6" fill="#7a4a1e"/><text x="400" y="72">K</text></g><text x="320" y="125" text-anchor="middle" font-family="Inter" font-size="12" fill="#5b6572">DLC 4 vias (vermelho) · C = SCS (rosa) · K = K-line (marrom) · A = terra</text></svg><figcaption>A posição das cavidades varia por modelo: confira as letras moldadas no plugue.</figcaption></figure></div></div>
+
+    <div class="st"><span class="num">9</span><div><h4>Botão do guidão</h4><p>Fixe o botão IP67 no lado esquerdo, perto da buzina. Um fio vai ao <span class="sw" style="background:#9aa3ad"></span><strong>cinza</strong> do chicote, o outro ao terra. É ele que troca o preset e liga/desliga a correção em movimento.</p></div></div>
+
+    <div class="st"><span class="num">10</span><div><h4>Wideband (opcional)</h4><p><span class="sw" style="background:#7c3aed"></span><strong>Roxo</strong> na saída analógica 0–5 V do seu controlador wideband. Sem wideband, deixe isolado.</p></div></div>
+
+    <div class="st"><span class="num">11</span><div><h4>Plugs e abraçadeiras</h4><p>Encaixe os dois plugs JWPF no rabicho até o clique. Prenda chicotes longe de partes quentes e móveis.</p></div></div>
+
+    <div class="st"><span class="num">12</span><div><h4>Religue a bateria e confira</h4><p>Chave ligada, sem dar partida: LED do módulo aceso e o app encontra o <strong>Honda 300</strong>. Siga para a <a href="#primeira">primeira ligação</a>.</p></div></div>
+  </div>
+  <p style="margin-top:16px"><strong>Voltar ao original.</strong> Desencaixe os dois plugs e emende as pontas W e Bl com os conectores de emenda do kit. A central não guarda nenhum registro do módulo.</p>
+<p class="up"><a href="#indice">↑ Índice</a></p></div></section>
+
+<!-- MAPA DE FIOS -->
+<style>.sw2{display:inline-block;width:22px;height:14px;border-radius:3px;vertical-align:-2px;border:1px solid rgba(0,0,0,.25);margin-right:6px}</style>
+<section id="fios"><div class="wrap">
+  <div class="kick">Referência</div>
+  <h2>Mapa de fios</h2>
+  <p>Cada ponta do chicote vem com etiqueta. A faixa preta indica o lado da central.</p>
+  <div class="tw"><table>
+    <tr><th>Plug</th><th>Pino</th><th>Cor</th><th>Sinal</th><th>Liga em</th></tr>
+    <tr><td>Sensores</td><td>1</td><td><span class="sw2" style="background:#ff8a00"></span>laranja</td><td>5 V da central</td><td>derivação no 5 V do TPS</td></tr>
+    <tr><td>Sensores</td><td>2</td><td><span class="sw2" style="background:#1f9d55"></span>verde</td><td>terra dos sensores</td><td>derivação no terra do TPS</td></tr>
+    <tr><td>Sensores</td><td>3</td><td><span class="sw2" style="background:#fff"></span>branco</td><td>IAT lado sensor</td><td>fio W, ponta do sensor</td></tr>
+    <tr><td>Sensores</td><td>4</td><td><span class="sw2" style="background:linear-gradient(135deg,#fff 50%,#15181c 50%)"></span>branco/preto</td><td>IAT lado central</td><td>fio W, ponta da central</td></tr>
+    <tr><td>Sensores</td><td>5</td><td><span class="sw2" style="background:#3b82f6"></span>azul</td><td>TP lado sensor</td><td>fio Bl, ponta do sensor</td></tr>
+    <tr><td>Sensores</td><td>6</td><td><span class="sw2" style="background:linear-gradient(135deg,#3b82f6 50%,#15181c 50%)"></span>azul/preto</td><td>TP lado central</td><td>fio Bl, ponta da central</td></tr>
+    <tr><td>Sensores</td><td>7</td><td><span class="sw2" style="background:#ffd400"></span>amarelo</td><td>bico +</td><td>+12 V do bico</td></tr>
+    <tr><td>Sensores</td><td>8</td><td><span class="sw2" style="background:linear-gradient(135deg,#ffd400 50%,#15181c 50%)"></span>amarelo/preto</td><td>bico −</td><td>comando do bico</td></tr>
+    <tr><td>Moto</td><td>1</td><td><span class="sw2" style="background:#cc0000"></span>vermelho</td><td>+12 V pós-chave</td><td>porta-fusível 1 A</td></tr>
+    <tr><td>Moto</td><td>2</td><td><span class="sw2" style="background:#15181c"></span>preto</td><td>terra</td><td>argola (olhal) M6 no chassi</td></tr>
+    <tr><td>Moto</td><td>3</td><td><span class="sw2" style="background:#9aa3ad"></span>cinza</td><td>botão do guidão</td><td>botão (outro polo no terra)</td></tr>
+    <tr><td>Moto</td><td>4</td><td><span class="sw2" style="background:#7c3aed"></span>roxo</td><td>wideband 0–5 V</td><td>saída analógica</td></tr>
+    <tr><td>Moto</td><td>5</td><td><span class="sw2" style="background:#7a4a1e"></span>marrom</td><td>K-line</td><td>DLC cavidade K</td></tr>
+    <tr><td>Moto</td><td>6</td><td><span class="sw2" style="background:#ff6fae"></span>rosa</td><td>SCS</td><td>DLC cavidade C</td></tr>
+    <tr><td>Moto</td><td>7–8</td><td><span class="sw2" style="background:linear-gradient(135deg,#fff 50%,#cc0000 50%)"></span><span class="sw2" style="background:linear-gradient(135deg,#fff 50%,#3b82f6 50%)"></span>branco/vermelho, branco/azul</td><td>botão do painel</td><td>reservado (próximo firmware)</td></tr>
+  </table></div>
+<p class="up"><a href="#indice">↑ Índice</a></p></div></section>
+
+<!-- 4 APP -->
+<style>
+.phone{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:20px;align-items:start}
+.ph{background:#0d0f12;border-radius:26px;padding:12px;border:3px solid #2a3038;font-family:var(--fd);color:#fff}
+.ph .bar{display:flex;justify-content:space-between;font-size:13px;color:#9aa3ad;margin-bottom:8px}
+.ph .state{background:#1f9d55;border-radius:8px;text-align:center;padding:6px;font-weight:500;letter-spacing:.06em;font-size:16px}
+.ph .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0}.ph .modes span{background:#20252b;border-radius:6px;text-align:center;font-size:13px;padding:6px 2px;font-weight:700}.ph .modes span.on{background:#cc0000}
+.ph .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ph .g div{background:#20252b;border-radius:8px;padding:8px}.ph .g small{display:block;font:11px var(--fb);color:#9aa3ad}.ph .g b{font-size:24px;font-weight:500}
+.ph .tabs{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}.ph .tabs span{font-size:11px;background:#15181c;border:1px solid #2a3038;border-radius:999px;padding:2px 7px;color:#cfd4da}
+@media (max-width:600px){.phone{grid-template-columns:1fr}.ph{max-width:240px}}
+</style>
+<section id="app"><div class="wrap">
+  <div class="kick">4 · No celular</div>
+  <h2>O app Honda 300</h2>
+  <div class="phone">
+    <div>
+      <p><strong>Instalar.</strong> iPhone: App Store, busque “Honda 300” ou leia o QR do guia rápido. Android: abra o endereço do QR no Chrome e toque em “Adicionar à tela inicial” — roda como aplicativo, com Bluetooth, sem loja.</p>
+      <p><strong>Conectar.</strong> Chave ligada, toque em <strong>Conectar</strong> e escolha <strong>Honda 300</strong>. A linha de estado no alto mostra o modo, o preset e, quando o canal TP engatou, “· TP”. Só um celular por vez. A moto não precisa do celular: o módulo guarda tudo e roda sozinho.</p>
+      <p><strong>Salvar na memória.</strong> Mudanças valem na hora, mas só ficam depois de <strong>Salvar</strong>. Sem salvar, ao desligar a chave o módulo volta ao último estado salvo.</p>
+      <div class="tw"><table>
+        <tr><th>Aba</th><th>Para quê</th></tr>
+        <tr><td>Mistura</td><td>OFF / PASSAGEM / ATIVO, presets 1–3, curva por faixa de acelerador, acerto automático com wideband</td></tr>
+        <tr><td>Checagem</td><td>Dez verificações da instalação, com “PRONTO PARA DAR PARTIDA”</td></tr>
+        <tr><td>Retomada</td><td>Canal TP: reforço ao abrir o acelerador</td></tr>
+        <tr><td>Tração</td><td>Monitor de patinada (em evolução)</td></tr>
+        <tr><td>Scanner</td><td>Dados da central pela K-line</td></tr>
+        <tr><td>Códigos</td><td>Códigos de falha, jumper de serviço SCS</td></tr>
+        <tr><td>Ajustes</td><td>Calibrar acelerador e wideband, atualizar firmware, salvar</td></tr>
+      </table></div>
+    </div>
+    <div class="ph" aria-hidden="true"><div class="bar"><span>Honda 300</span><span>fw 3.4.4</span></div><div class="state">ATIVO · P2 · TP</div><div class="modes"><span>OFF</span><span>PASSAGEM</span><span class="on">ATIVO</span></div><div class="g"><div><small>ar real</small><b>31 °C</b></div><div><small>central vê</small><b>27 °C</b></div><div><small>TP</small><b>18 %</b></div><div><small>λ</small><b>0,92</b></div></div><div class="tabs"><span>Checagem</span><span>Retomada</span><span>Scanner</span><span>Códigos</span><span>Ajustes</span></div><p style="font:11px var(--fb);color:#9aa3ad;margin:8px 0 0">tela ilustrativa</p></div>
+  </div>
+<p class="up"><a href="#indice">↑ Índice</a></p></div></section>
+
+<!-- 5 PRIMEIRA LIGAÇÃO -->
+<style>
+.chk{display:grid;gap:8px;margin-top:14px}
+.ck{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14.5px}
+.ck i{width:22px;height:22px;border-radius:50%;background:var(--ok);display:inline-grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:14px}
+.ck b{font-family:var(--fd);text-transform:uppercase;font-size:18px;display:block;font-weight:500}
+.ck small{color:var(--mut)}.ck em{font-style:normal;color:var(--red);font-size:13px;text-align:right;max-width:200px}
+@media (max-width:520px){.ck{grid-template-columns:26px 1fr}.ck em{grid-column:2;text-align:left;max-width:none}}
+.ready{background:var(--ok);color:#fff;font-family:var(--fd);font-weight:500;font-size:26px;text-align:center;border-radius:12px;padding:14px;margin-top:14px;letter-spacing:.06em}
+</style>
+<section id="primeira"><div class="wrap">
+  <div class="kick">5 · Dez minutos que evitam dor de cabeça</div>
+  <h2>Primeira ligação</h2>
+  <p>Chave ligada, motor desligado, módulo em <strong>OFF</strong>. Abra a aba <strong>Checagem</strong>: cada item fica verde quando passa. Vermelho diz onde mexer.</p>
+  <div class="chk">
+    <div class="ck"><i>✓</i><div><b>Módulo alimentado</b><small>12 V chegando, telemetria pelo Bluetooth</small></div><em>vermelho: fusível, argola de terra solta, fio vermelho sem 12 V</em></div>
+    <div class="ck"><i>✓</i><div><b>5 V da central</b><small>4,75–5,25 V entre laranja e verde</small></div><em>derivação no TPS; polaridade</em></div>
+    <div class="ck"><i>✓</i><div><b>Sensor IAT ligado</b><small>resistência do sensor plausível</small></div><em>emenda do branco (lado sensor)</em></div>
+    <div class="ck"><i>✓</i><div><b>Central recebe o IAT</b><small>central vê a mesma temperatura</small></div><em>emenda do branco/preto</em></div>
+    <div class="ck"><i>✓</i><div><b>Sensor TP ligado</b><small>fechado ≈ 0 %; gire até o fim e solte</small></div><em>emenda do azul; calibrar acelerador</em></div>
+    <div class="ck"><i>✓</i><div><b>Central recebe o TP</b><small>desvio entre os lados &lt; 3 %</small></div><em>emenda do azul/preto</em></div>
+    <div class="ck"><i>✓</i><div><b>Sentido do fio W</b><small>em ATIVO com +1 %, “central vê” fica abaixo de “ar real”</small></div><em>branco e branco/preto trocados</em></div>
+    <div class="ck"><i>✓</i><div><b>Botão do guidão</b><small>um toque curto muda o preset</small></div><em>fio cinza; terra do botão</em></div>
+    <div class="ck"><i>✓</i><div><b>K-line / DLC</b><small>toque em Testar: a central responde</small></div><em>pinos marrom e rosa no DLC</em></div>
+    <div class="ck"><i>✓</i><div><b>Pulso do bico</b><small>só com o motor ligado</small></div><em>derivação amarelo / amarelo-preto</em></div>
+  </div>
+  <div class="ready">PRONTO PARA DAR PARTIDA</div>
+  <h3>Depois da checagem</h3>
+  <div class="steps">
+    <div class="st"><span class="num">A</span><div><h4>Calibre o acelerador</h4><p>Ajustes → Acelerador: acelerador fechado, <strong>Capturar FECHADO</strong>; gire até o fim, <strong>Capturar ABERTO</strong>; <strong>Salvar</strong>. Sem isso o TP real e o canal de retomada não funcionam direito.</p></div></div>
+    <div class="st"><span class="num">B</span><div><h4>Wideband, se tiver</h4><p>Ajustes → Wideband: o λ que o controlador entrega em 0 V e em 5 V (manual dele; comum 0,68 a 1,36). Aplicar faixa e Salvar.</p></div></div>
+    <div class="st"><span class="num">C</span><div><h4>Primeira partida em OFF</h4><p>Marcha lenta normal, sem luz de injeção. Deixe aquecer.</p></div></div>
+    <div class="st"><span class="num">D</span><div><h4>Primeiro ATIVO</h4><p>Motor quente, moto parada: <strong>ATIVO</strong> com o preset 1 (original, 0 %). Lenta não muda, luz não acende. Desligue e religue a chave: volta em ATIVO sozinho. Escolha o preset do seu escapamento e rode.</p></div></div>
+  </div>
+<p class="up"><a href="#indice">↑ Índice</a></p></div></section>
+
+<!-- 6 DIA A DIA -->
+<style>
+.modes3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.m{border-radius:12px;padding:16px;border:1px solid var(--line);background:var(--card)}
+.m .d{font-size:30px;font-weight:500}.m.red{background:var(--red);color:#fff;border-color:var(--red)}.m p{font-size:14.5px;margin:6px 0 0}.m.red p{color:#ffd9d9}
+.btn3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
+.b3{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.b3 svg{width:56px;height:56px}.b3 b{font-family:var(--fd);text-transform:uppercase;font-size:19px;display:block;font-weight:500}.b3 span{font-size:14px;color:var(--mut)}
+</style>
+<section id="uso"><div class="wrap">
+  <div class="kick">6 · Dia a dia</div>
+  <h2>Modos, presets e botão</h2>
+  <div class="modes3">
+    <div class="m"><div class="d">OFF</div><p><strong>Bypass.</strong> Fios passando direto; o módulo só escuta. Primeira partida, diagnóstico, revisão na concessionária.</p></div>
+    <div class="m"><div class="d">PASSAGEM</div><p>Chaves do módulo ligadas, correção zero. Para conferir a instalação e comparar com e sem.</p></div>
+    <div class="m red"><div class="d">ATIVO</div><p>Corrigindo a mistura pelo preset escolhido. Uso normal.</p></div>
+  </div>
+  <h3>Presets</h3>
+  <div class="tw"><table><tr><th>Preset</th><th>De fábrica</th><th>Para</th></tr>
+    <tr><td><span class="num">1</span></td><td>Original: +0 a +4 %</td><td>Escapamento e filtro de fábrica</td></tr>
+    <tr><td><span class="num">2</span></td><td>Escape livre + filtro: +0 a +7 %</td><td>Ponteira ou escapamento livre, filtro esportivo</td></tr>
+    <tr><td><span class="num">3</span></td><td>Vazio (0 %)</td><td>O seu acerto com wideband</td></tr></table></div>
+  <p><strong>Recarregar os padrões</strong> (aba principal) devolve os presets 1 e 2 ao valor de fábrica.</p>
+  <h3>Botão do guidão</h3>
+  <div class="btn3">
+    <div class="b3"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="#15181c"/><circle cx="28" cy="28" r="12" fill="#cc0000"/><text x="28" y="52" text-anchor="middle" font-family="Inter" font-size="9" fill="#5b6572">toque</text></svg><div><b>Toque curto</b><span>Próximo preset: 1 → 2 → 3 → 1</span></div></div>
+    <div class="b3"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="#15181c"/><circle cx="28" cy="28" r="12" fill="#cc0000"/><path d="M28 6 A22 22 0 0 1 50 28" stroke="#ffb020" stroke-width="4" fill="none"/><text x="28" y="52" text-anchor="middle" font-family="Inter" font-size="9" fill="#5b6572">1,5 s</text></svg><div><b>Segurar 1,5 s</b><span>Liga ou desliga o ATIVO (alterna com OFF)</span></div></div>
+    <div class="b3"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="#15181c"/><circle cx="28" cy="28" r="12" fill="#cc0000"/><circle cx="28" cy="28" r="22" stroke="#ffb020" stroke-width="4" fill="none" stroke-dasharray="120 20"/><text x="28" y="52" text-anchor="middle" font-family="Inter" font-size="9" fill="#5b6572">8 s</text></svg><div><b>Segurar 8 s</b><span>Modo de atualização pelo Wi-Fi (seção 10)</span></div></div>
+  </div>
+  <h3>LED do módulo</h3>
+  <div class="tw"><table><tr><th>LED</th><th>Significa</th></tr><tr><td>Aceso fixo</td><td>Alimentado, em OFF ou PASSAGEM</td></tr><tr><td>Piscando devagar</td><td>ATIVO</td></tr><tr><td>Piscando rápido</td><td>Falha — veja a linha de estado do app</td></tr><tr><td>Apagado</td><td>Sem 12 V ou fusível queimado</td></tr></table></div>
+<p class="up"><a href="#indice">↑ Índice</a></p></div></section>
+
+<!-- 7 MISTURA -->
+<style>
+.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
+.chart svg{width:100%;height:auto;display:block}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-top:6px;flex-wrap:wrap}.leg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+</style>
+<section id="mistura"><div class="wrap">
+  <div class="kick">7 · O mapa</div>
+  <h2>Acerto de mistura</h2>
+  <p>A curva é uma linha por faixa de abertura do acelerador: 0, 5, 10, 15, 20, 30, 45, 65 e 100 %. Em cada faixa você define quanto combustível a mais a central deve dar, de 0 a +8 %. A faixa 0 % (marcha lenta) é sempre zero: a lenta continua original.</p>
+  <div class="chart"><svg viewBox="0 0 640 230" role="img" aria-label="Curvas dos presets 1 e 2 por faixa de acelerador">
+    <g stroke="#d9dde2" stroke-width="1"><line x1="50" y1="20" x2="50" y2="190"/><line x1="50" y1="190" x2="620" y2="190"/><line x1="50" y1="105" x2="620" y2="105" stroke-dasharray="4 4"/><line x1="50" y1="20" x2="620" y2="20" stroke-dasharray="4 4"/></g>
+    <g font-family="Inter" font-size="11" fill="#5b6572"><text x="44" y="194" text-anchor="end">0 %</text><text x="44" y="109" text-anchor="end">+4 %</text><text x="44" y="24" text-anchor="end">+8 %</text></g>
+    <g font-family="Barlow Condensed" font-weight="500" font-size="13" fill="#5b6572" text-anchor="middle"><text x="80" y="210">0</text><text x="145" y="210">5</text><text x="210" y="210">10</text><text x="275" y="210">15</text><text x="340" y="210">20</text><text x="405" y="210">30</text><text x="470" y="210">45</text><text x="535" y="210">65</text><text x="600" y="210">100</text><text x="340" y="226" font-size="12">ABERTURA DO ACELERADOR, %</text></g>
+    <g fill="#9aa3ad"><rect x="132" y="190" width="26" height="0"/><rect x="197" y="190" width="26" height="0"/><rect x="262" y="168.75" width="26" height="21.25"/><rect x="327" y="147.5" width="26" height="42.5"/><rect x="392" y="126.25" width="26" height="63.75"/><rect x="457" y="126.25" width="26" height="63.75"/><rect x="522" y="105" width="26" height="85"/><rect x="587" y="105" width="26" height="85"/></g>
+    <g fill="#cc0000"><rect x="160" y="168.75" width="26" height="21.25"/><rect x="225" y="147.5" width="26" height="42.5"/><rect x="290" y="126.25" width="26" height="63.75"/><rect x="355" y="105" width="26" height="85"/><rect x="420" y="83.75" width="26" height="106.25"/><rect x="485" y="62.5" width="26" height="127.5"/><rect x="550" y="62.5" width="26" height="127.5"/><rect x="615" y="41.25" width="5" height="148.75"/></g>
+  </svg><div class="leg"><span><i style="background:#9aa3ad"></i>Preset 1 · original (0 / 0 / 0 / 1 / 2 / 3 / 3 / 4 / 4 %)</span><span><i style="background:#cc0000"></i>Preset 2 · escape livre + filtro (0 / 1 / 2 / 3 / 4 / 5 / 6 / 6 / 7 %)</span></div></div>
+
+  <h3>Ajustar na mão</h3>
+  <div class="steps">
+    <div class="st"><span class="num">1</span><div><h4>Escolha a faixa</h4><p>Toque em <strong>Seguir acelerador</strong> para a célula ativa acompanhar o punho, ou toque direto na faixa que quer editar.</p></div></div>
+    <div class="st"><span class="num">2</span><div><h4>+ e −</h4><p>Escolha o passo (0,2 / 0,5 / 1,0) e use <strong>+</strong> e <strong>−</strong>. A mudança entra na hora; “central vê” cai tantos graus quanto a correção pede.</p></div></div>
+    <div class="st"><span class="num">3</span><div><h4>Salvar</h4><p><strong>Salvar na memória</strong> quando estiver satisfeito. A central filtra a temperatura devagar: esta curva é o acerto de regime; o instante de abrir o acelerador é o canal TP (seção 8).</p></div></div>
+  </div>
+  <h3>Acerto automático com wideband</h3>
+  <p>Com a sonda ligada (fio roxo) o módulo acerta sozinho: <strong>Aprender andando: ligado</strong>, rode 15–20 minutos em todas as faixas com o motor quente. Ele compara o λ medido com o alvo de cada faixa (1,00 na lenta até 0,88 em aceleração total) e enriquece até +8 %. A linha “aprendido” aparece somada ao preset: gostou, <strong>Gravar no preset</strong> e Salvar; não gostou, <strong>Zerar aprendizado</strong>. O automático nunca empobrece abaixo do preset e para sozinho se a wideband sair da faixa.</p>
+<p class="up"><a href="#indice">↑ Índice</a></p></div></section>
+
+<!-- 8 RETOMADA -->
+<style>.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}.par .card .d{font-size:34px;color:var(--red)}</style>
+<section id="retomada"><div class="wrap">
+  <div class="kick">8 · Canal TP</div>
+  <h2>Reforço de retomada</h2>
+  <p>O canal TP atua no sinal do acelerador. Ao abrir o punho, a central vê uma abertura um pouco maior por um instante e injeta mais — uma bomba de aceleração eletrônica. Em regime, a curva de TP soma pontos fixos por faixa.</p>
+  <div class="steps">
+    <div class="st"><span class="num">1</span><div><h4>Ligar</h4><p>Aba Retomada → <strong>Canal TP: ligado</strong>. O módulo só engata com o acelerador fechado e parado (a central nunca vê um degrau) e mostra “· TP” na linha de estado. Na primeira vez, deixe 30 s em PASSAGEM antes do ATIVO: ele aprende a diferença entre os dois lados do fio.</p></div></div>
+    <div class="st"><span class="num">2</span><div><h4>Curva de TP</h4><p>Pontos de abertura somados por faixa, de −8 a +8. Valores pequenos (1 a 3 pontos entre 10 e 45 %) já mudam a sensação de retomada.</p></div></div>
+    <div class="st"><span class="num">3</span><div><h4>Reforço</h4><p>Três parâmetros, abaixo. A linha “reforço agora” mostra o pulso ao vivo — faça o acerto com um passageiro olhando o app.</p></div></div>
+  </div>
+  <div class="par">
+    <div class="card"><div class="d">100–300</div><h4>Disparo, %/s</h4><p>Velocidade de abertura que dispara o reforço</p></div>
+    <div class="card"><div class="d">1–4</div><h4>Reforço, pontos</h4><p>Pontos de TP somados no disparo</p></div>
+    <div class="card"><div class="d">100–250</div><h4>Decaimento, ms</h4><p>Tempo até o reforço sumir</p></div>
+  </div>
+  <p style="margin-top:14px"><strong>Desvio na saída</strong> deve ficar perto de 0 %. Acima de 3 % o módulo volta sozinho ao bypass do canal e marca FALHA SAÍDA TP: confira as emendas azul e azul/preto. Com o canal desligado, a moto funciona normalmente com a correção de mistura.</p>
+<p class="up"><a href="#indice">↑ Índice</a></p></div></section>
+
+<!-- 9 SCANNER -->
+<section id="scanner"><div class="wrap">
+  <div class="kick">9 · Diagnóstico</div>
+  <h2>Scanner K-line e jumper de serviço</h2>
+  <p>Com os pinos marrom (K) e rosa (SCS) no DLC, o módulo conversa com a central como um scanner de oficina.</p>
+  <div class="grid">
+    <div class="card"><h4>Scanner</h4><p>Aba Scanner → <strong>Ligar scanner parado</strong>: giro, TPS, temperatura do motor e do ar, pressão do coletor, bateria e velocidade lidos da central. Com a moto parada; em movimento o módulo prioriza a correção.</p></div>
+    <div class="card"><h4>Códigos de falha</h4><p>Aba Códigos: códigos gravados na central e no ABS. Corrigida a causa, <strong>Limpar falha</strong> apaga o código e a luz.</p></div>
+    <div class="card"><h4>Jumper SCS</h4><p>O mesmo jumper de serviço 070MZ da oficina. O botão fecha o contato por até 2 minutos e abre sozinho. Nunca com o motor funcionando sem um motivo do manual.</p></div>
+    <div class="card"><h4>Apagar códigos do ABS</h4><p>Assistente que faz a sequência do manual de serviço (pág. 4-37) com a chave ligada e a moto parada. Siga os passos na tela.</p></div>
+  </div>
+<p class="up"><a href="#indice">↑ Índice</a></p></div></section>
+
+<!-- 10 WIFI -->
+<style>.wifi{background:var(--ink);color:#fff;border-radius:14px;padding:18px;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.wifi div{background:#20252b;border-radius:10px;padding:12px}.wifi small{display:block;color:#9aa3ad;font-size:12px}.wifi b{font-family:var(--fd);font-size:22px;font-weight:500;letter-spacing:.04em}</style>
+<section id="wifi"><div class="wrap">
+  <div class="kick">10 · Sem cabo</div>
+  <h2>Atualização pelo Wi-Fi</h2>
+  <p>Sem abrir a caixa. Precisa de um celular com Wi-Fi e o arquivo <code>.bin</code> da versão nova (página de suporte).</p>
+  <div class="wifi"><div><small>rede Wi-Fi</small><b>Honda-300</b></div><div><small>senha</small><b>piggyback</b></div><div><small>endereço</small><b>192.168.4.1</b></div><div><small>tempo</small><b>≈ 20 s</b></div></div>
+  <div class="steps">
+    <div class="st"><span class="num">1</span><div><h4>Entrar no modo de atualização</h4><p>Chave ligada, app conectado: Ajustes → <strong>Atualizar firmware pelo Wi-Fi</strong> (dois toques). Sem app: segure o botão do guidão por 8 s.</p></div></div>
+    <div class="st"><span class="num">2</span><div><h4>Conectar na rede</h4><p>O módulo desliga o Bluetooth e cria a rede <strong>Honda-300</strong> (senha <strong>piggyback</strong>; em firmwares até 3.4.3 a rede chama PB-XR300). Conecte o celular nela.</p></div></div>
+    <div class="st"><span class="num">3</span><div><h4>Gravar</h4><p>Abra <strong>http://192.168.4.1</strong>, escolha o <code>.bin</code>, toque em <strong>Gravar firmware</strong>. “Gravado. Reiniciando”: a rede some e o Bluetooth volta.</p></div></div>
+    <div class="st"><span class="num">4</span><div><h4>Conferir</h4><p>Reconecte o app e veja a versão em Ajustes. “Falhou”: repita, a segunda tentativa costuma passar. Sem gravar nada, o módulo volta ao normal em 10 min. Presets e calibrações ficam guardados.</p></div></div>
+  </div>
+<p class="up"><a href="#indice">↑ Índice</a></p></div></section>
+
+<!-- 11 FAIL-SAFE -->
+<section id="failsafe"><div class="wrap">
+  <div class="kick">11 · Se algo falhar</div>
+  <h2>Fail-safe</h2>
+  <p>A moto nunca fica parada por causa do módulo: em qualquer falha, as chaves de bypass fecham e os fios passam direto.</p>
+  <div class="tw"><table><tr><th>Situação</th><th>O módulo faz</th><th>Você vê</th></tr>
+    <tr><td>Perde o 12 V (fusível, fio solto)</td><td>Bypass fecha sozinho pelos 5 V da central</td><td>Moto original; LED apagado; app não conecta</td></tr>
+    <tr><td>Perde os 5 V da central</td><td>Mesmo bypass, pelo 12 V</td><td>FALHA 5V</td></tr>
+    <tr><td>IAT ou TP fora da faixa</td><td>Bypass até o sinal normalizar</td><td>FALHA IAT / FALHA TP</td></tr>
+    <tr><td>Desvio do canal TP &gt; 3 %</td><td>Desliga o canal TP; mistura continua</td><td>FALHA SAÍDA TP</td></tr>
+    <tr><td>Travamento do software</td><td>Reinicia em 1 s; bypass durante o reinício</td><td>Breve desconexão do app</td></tr></table></div>
+  <p><strong>Conferir no multímetro:</strong> chave ligada e módulo em OFF, a resistência entre as duas pontas do fio W é próxima de 0 Ω. <strong>Voltar ao original em 5 minutos:</strong> desencaixe os plugs e emende as pontas com os conectores do kit.</p>
+<p class="up"><a href="#indice">↑ Índice</a></p></div></section>
+
+<!-- 12 PROBLEMAS -->
+<section id="problemas"><div class="wrap">
+  <div class="kick">12 · Antes de ligar para o suporte</div>
+  <h2>Problemas e soluções</h2>
+  <div class="tw"><table><tr><th>Sintoma</th><th>Causa provável</th><th>O que fazer</th></tr>
+    <tr><td>App não encontra o Honda 300</td><td>Sem 12 V; outro celular conectado; Bluetooth desligado</td><td>LED aceso? Fusível, argola de terra, fio vermelho. Desconecte o outro celular</td></tr>
+    <tr><td>Conecta e cai</td><td>Celular longe; módulo em modo Wi-Fi</td><td>Aproxime; espere 10 min ou desligue e ligue a chave</td></tr>
+    <tr><td>FALHA 5V</td><td>Laranja/verde solto ou invertido</td><td>Meça 5 V entre laranja e verde</td></tr>
+    <tr><td>FALHA IAT</td><td>Emenda do branco ou branco/preto aberta</td><td>Refaça a emenda; Checagem → Sensor IAT</td></tr>
+    <tr><td>FALHA TP</td><td>Emenda azul/azul-preto; acelerador sem calibrar</td><td>Refaça a emenda; Capturar FECHADO / ABERTO</td></tr>
+    <tr><td>FALHA SAÍDA TP</td><td>Fios Bl trocados</td><td>Inverta azul e azul/preto</td></tr>
+    <tr><td>“Central vê” mais quente que “ar real”</td><td>Fios W trocados</td><td>Inverta branco e branco/preto</td></tr>
+    <tr><td>Luz de injeção acesa</td><td>Correção alta; sinal fora da faixa; emenda ruim</td><td>OFF, chave desligada, leia o código; limpe depois de corrigir</td></tr>
+    <tr><td>Marcha lenta mudou</td><td>Fio W no lado errado; faixa 0 % ≠ 0</td><td>Confira o sentido do W; faixa 0 % = 0</td></tr>
+    <tr><td>Engasga ao abrir</td><td>Reforço alto ou decaimento longo</td><td>Reduza o Reforço; Decaimento 120–150 ms</td></tr>
+    <tr><td>Botão não troca preset</td><td>Fio cinza ou terra do botão</td><td>Checagem → Botão do guidão</td></tr>
+    <tr><td>Scanner “sem resposta”</td><td>Pinos K/SCS fora do DLC; chave desligada</td><td>Marrom na K, rosa na C</td></tr>
+    <tr><td>Preset volta ao anterior</td><td>Não salvou</td><td>Salvar na memória</td></tr>
+    <tr><td>Rede Wi-Fi não aparece</td><td>Módulo ainda em Bluetooth</td><td>Repita o comando ou segure o botão 8 s</td></tr></table></div>
+<p class="up"><a href="#indice">↑ Índice</a></p></div></section>
+
+<!-- 13 SPECS -->
+<style>.foot{background:var(--ink);color:#cfd4da;padding-block:28px;font-size:13px}.foot .wrap{display:grid;gap:8px}.foot b{color:#fff;font-family:var(--fd);text-transform:uppercase;font-size:18px;letter-spacing:.04em;font-weight:500}</style>
+<section id="specs"><div class="wrap">
+  <div class="kick">13 · Ficha técnica</div>
+  <h2>Especificações e garantia</h2>
+  <div class="tw"><table><tr><th>Item</th><th>Valor</th></tr>
+    <tr><td>Alimentação</td><td>9–16 V pós-chave, fusível 1 A; consumo típico 60 mA</td></tr>
+    <tr><td>Proteções</td><td>Polaridade reversa, TVS 24 V, fusível PTC interno</td></tr>
+    <tr><td>Sinais tratados</td><td>IAT (NTC, 0–5 V) e TPS (0–5 V), referência 5 V da central</td></tr>
+    <tr><td>Correção de mistura</td><td>0 a +8 % por faixa, 9 faixas de acelerador</td></tr>
+    <tr><td>Canal TP</td><td>−8 a +8 pontos por faixa; reforço configurável</td></tr>
+    <tr><td>Entradas opcionais</td><td>Wideband 0–5 V, botão do guidão, pulso do bico</td></tr>
+    <tr><td>Diagnóstico</td><td>K-line Honda PGM-FI (10,4 kbit/s), jumper SCS</td></tr>
+    <tr><td>Conexão</td><td>Bluetooth 4.2 (“Honda 300”); Wi-Fi só para atualização</td></tr>
+    <tr><td>Caixa</td><td>68 × 52 × 24 mm, IP65, −20 a +85 °C</td></tr>
+    <tr><td>Conectores</td><td>2 × JST JWPF 8 vias, vedados</td></tr></table></div>
+  <h3>Garantia</h3>
+  <p>12 meses contra defeito de fabricação, a partir da compra. Não cobre inversão dos 5 V, 12 V permanente sem fusível, caixa aberta, dano por lavagem a pressão no plug ou uso fora das especificações. O módulo guarda um registro interno de eventos de falha, usado na análise de garantia.</p>
+  <h3>Suporte</h3>
+  <p>WhatsApp [número] · piggyback300.com.br · @piggyback300. Mande o relatório da aba Checagem (<strong>Copiar relatório</strong>) junto com a dúvida: ele traz versão, modo, tensões e falhas.</p>
+<p class="up"><a href="#indice">↑ Índice</a></p></div></section>
+
+<footer class="foot"><div class="wrap">
+  <b>Piggyback 300 · Manual do usuário · firmware 3.4 · dezembro 2026</b>
+  <span>Compatível com Honda® 300 com injeção eletrônica. Honda, Tornado, Sahara, CBX e CRF são marcas de seus titulares; produto não fabricado nem endossado pela Honda. Ganho depende do ajuste, do escapamento e do combustível. Instalação e ajuste são responsabilidade do usuário.</span>
+</div></footer>
+<style>
+@media print{html{scroll-behavior:auto}body{background:#fff}section{break-before:page;border-top:0;padding-top:24px}.hero{padding-block:36px 30px}
+.toc{position:static;background:#fff;padding:16px 0 6px;border-bottom:1px solid var(--line)}.toc .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;overflow:visible}.toc a{color:var(--ink);border-color:var(--line);white-space:normal}
+.st,.card,.w,.ck,.m,.b3,figure,table,.chart,.wifi{break-inside:avoid}h2,h3,.kick{break-after:avoid}.up{margin-top:18px}.ph{display:none}.phone{grid-template-columns:1fr}}
+</style>
+</body>
+</html>
